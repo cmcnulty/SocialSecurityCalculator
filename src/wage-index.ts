@@ -1,4 +1,4 @@
-import { WageIndex } from './model';
+import { WageIndex } from './model.js';
 
 // https://www.ssa.gov/OACT/COLA/awiseries.html
 export const wageIndex: WageIndex[] = [
@@ -450,40 +450,40 @@ export const wageIndex: WageIndex[] = [
           "year": 2025,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64 // projected (SSA Quick Calculator, Dec 2026); final value published Oct 2027
+        },
+        {
+          "year": 2027,
+          "taxMax": 192300,
+          "cola": 2.4, // projected (SSA Quick Calculator assumption); actual announced Oct 2027
+          "awi": 79129.58 // projected (SSA Quick Calculator, Dec 2026)
         }
       ];
-// 2026  60000.00     60000.00        0.00        0.00    176100   2.5  75670.13
+// Projected AWI used by the SSA Quick Calculator (scraped 2026-12-08)
 export const wageIndexFuture: Partial<WageIndex>[] = [
-  { year: 2025, awi: 72644.64 },
-  { year: 2026, awi: 75670.13 },
-  { year: 2027, awi: 78726.01 },
-  { year: 2028, awi: 81961.66 },
-  { year: 2029, awi: 85192.51 },
-  { year: 2030, awi: 88030.45 },
-  { year: 2031, awi: 91479.46 },
-  { year: 2032, awi: 95090.94 },
-  { year: 2033, awi: 98856.61 },
-  { year: 2034, awi: 102670.10 },
-  { year: 2035, awi: 106494.41 },
-  { year: 2036, awi: 110382.54 },
-  { year: 2037, awi: 114421.90 },
-  { year: 2038, awi: 118616.20 },
-  { year: 2039, awi: 122981.73 },
-  { year: 2040, awi: 127479.70 },
-  { year: 2041, awi: 132110.84 },
-  { year: 2042, awi: 136899.00 },
-  { year: 2043, awi: 141834.11 },
-  { year: 2044, awi: 146908.25 },
-  { year: 2045, awi: 152129.95 },
-  { year: 2046, awi: 157512.41 },
-  { year: 2047, awi: 163082.20 },
-  { year: 2048, awi: 168837.13 },
-  { year: 2049, awi: 174786.94 }
+  { year: 2026, awi: 76056.64 },
+  { year: 2027, awi: 79129.58 },
+  { year: 2028, awi: 82415.08 },
+  { year: 2029, awi: 85963.25 },
+  { year: 2030, awi: 89852.84 },
+  { year: 2031, awi: 93915.43 },
+  { year: 2032, awi: 98033.44 },
+  { year: 2033, awi: 102173.69 },
+  { year: 2034, awi: 106176.27 },
+  { year: 2035, awi: 110238.81 },
+  { year: 2036, awi: 114329.99 },
+  { year: 2037, awi: 118504.33 },
+  { year: 2038, awi: 122836.63 },
+  { year: 2039, awi: 127339.91 },
+  { year: 2040, awi: 131981.69 },
+  { year: 2041, awi: 136781.67 },
+  { year: 2042, awi: 141748.66 },
+  { year: 2043, awi: 146877.47 },
+  { year: 2044, awi: 152175.94 }
 ];

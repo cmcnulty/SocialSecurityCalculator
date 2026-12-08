@@ -2,6 +2,8 @@
     "extends": "../tsconfig.json",
     "compilerOptions": {
       "rootDir": "..",
+      "module": "NodeNext",
+      "resolveJsonModule": true,
       "esModuleInterop": true,
       "isolatedModules": true,
       "noEmit": true,

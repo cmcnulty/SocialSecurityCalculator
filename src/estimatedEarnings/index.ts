@@ -1,6 +1,6 @@
-import { Earnings } from '../model';
-import { wageIndex } from '../wage-index';
-import { getEnglishCommonLawDate } from '../index';
+import { Earnings } from '../model.js';
+import { wageIndex } from '../wage-index.js';
+import { getEnglishCommonLawDate } from '../index.js';
 const YOUTH_FACTOR = 8;
 const YOUTH_FACTOR_AGE = 21;
 const WORK_START_AGE = 18;

@@ -1,7 +1,7 @@
 
-import { calc } from '../src/index';
-import { default as testData } from './data/inputData.results.json';
-import { getEstimatedEarnings } from '../src/estimatedEarnings/index';
+import { calc } from '../src/index.js';
+import { default as testData } from './data/inputData.results.json' with { type: 'json' };
+import { getEstimatedEarnings } from '../src/estimatedEarnings/index.js';
 import minimist from 'minimist';
 
 interface CommandLineArgs {
@@ -63,10 +63,18 @@ describe('Test calc', function () {
         });
 
         it(`Test survivor earnings for ${testInput.testName}`, async () => {
-            // SSA calculates survivor benefits using only complete years of earnings
-            // Same as disability calculation - exclude current year
+            // SSA's survivor estimate assumes death "today" and counts earnings in the year of
+            // death: the (uncapped) current earnings prorated by completed months (e.g. 11/12 in
+            // December), then capped at that year's taxable maximum.
             const survivorDate = testDate;
-            const survivorEarnings = earnings.filter((row) => row.year < testYear);
+            const completedMonths = testDate.getMonth();
+            const currentYearRow = testResults.commentData.find((row) => row.year === testYear);
+            const survivorEarnings = earnings
+                .filter((row) => row.year <= testYear)
+                .map((row) => (row.year === testYear && currentYearRow)
+                    ? { ...row, earnings: Math.min(testInput.earnings * completedMonths / 12, currentYearRow.taxMax) }
+                    : row)
+                .filter((row) => !(row.year === testYear && (testInput.currentlyRetired || row.earnings <= 0)));
 
             const survivorCalc = calc(birthDate, survivorDate, survivorEarnings);
             expect(survivorCalc.SurvivorBenefits.survivingChild).toEqual(parseInt((testResults.survivorBenefits.survivingChild || '0').toString().replace(/[^0-9.-]/g, ''), 10));

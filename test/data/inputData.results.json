@@ -9,13 +9,13 @@
       "currentlyRetired": false
     },
     "testResults": {
-      "totalResult": "1,909.00",
+      "totalResult": "1,953.00",
       "survivorBenefits": {
-        "disability": "$1,956.00",
-        "survivingChild": "$1,467.00",
-        "careGivingSpouse": "$1,467.00",
-        "normalRetirementSpouse": "$1,956.00",
-        "familyMaximum": "$3,316.10"
+        "disability": "$1,981.00",
+        "survivingChild": "$1,503.00",
+        "careGivingSpouse": "$1,503.00",
+        "normalRetirementSpouse": "$2,005.00",
+        "familyMaximum": "$3,365.70"
       },
       "earningsHistory": [
         {
@@ -36,103 +36,103 @@
         },
         {
           "year": 2001,
-          "earnings": 15900
+          "earnings": 15800
         },
         {
           "year": 2002,
-          "earnings": 16400
+          "earnings": 16300
         },
         {
           "year": 2003,
-          "earnings": 17100
+          "earnings": 17000
         },
         {
           "year": 2004,
-          "earnings": 18300
+          "earnings": 18200
         },
         {
           "year": 2005,
-          "earnings": 19300
+          "earnings": 19200
         },
         {
           "year": 2006,
-          "earnings": 20600
+          "earnings": 20500
         },
         {
           "year": 2007,
-          "earnings": 22000
+          "earnings": 21900
         },
         {
           "year": 2008,
-          "earnings": 22900
+          "earnings": 22800
         },
         {
           "year": 2009,
-          "earnings": 23100
+          "earnings": 22900
         },
         {
           "year": 2010,
-          "earnings": 24100
+          "earnings": 23900
         },
         {
           "year": 2011,
-          "earnings": 25300
+          "earnings": 25200
         },
         {
           "year": 2012,
-          "earnings": 26600
+          "earnings": 26500
         },
         {
           "year": 2013,
-          "earnings": 27500
+          "earnings": 27400
         },
         {
           "year": 2014,
-          "earnings": 29100
+          "earnings": 28900
         },
         {
           "year": 2015,
-          "earnings": 30700
+          "earnings": 30500
         },
         {
           "year": 2016,
-          "earnings": 31600
+          "earnings": 31500
         },
         {
           "year": 2017,
-          "earnings": 33400
+          "earnings": 33200
         },
         {
           "year": 2018,
-          "earnings": 35300
+          "earnings": 35100
         },
         {
           "year": 2019,
-          "earnings": 37300
+          "earnings": 37200
         },
         {
           "year": 2020,
-          "earnings": 39200
+          "earnings": 39000
         },
         {
           "year": 2021,
-          "earnings": 43500
+          "earnings": 43300
         },
         {
           "year": 2022,
-          "earnings": 46700
+          "earnings": 46500
         },
         {
           "year": 2023,
-          "earnings": 49800
+          "earnings": 49500
         },
         {
           "year": 2024,
-          "earnings": 53200
+          "earnings": 53000
         },
         {
           "year": 2025,
-          "earnings": 56500
+          "earnings": 56300
         },
         {
           "year": 2026,
@@ -143,7 +143,7 @@
         {
           "year": 1997,
           "earnings": 1500,
-          "retirement": 3820.09,
+          "retirement": 3981.64,
           "disability": 3820.09,
           "survivors": 3820.09,
           "taxMax": 65400,
@@ -153,7 +153,7 @@
         {
           "year": 1998,
           "earnings": 1600,
-          "retirement": 3872.1,
+          "retirement": 4035.85,
           "disability": 3872.1,
           "survivors": 3872.1,
           "taxMax": 68400,
@@ -163,7 +163,7 @@
         {
           "year": 1999,
           "earnings": 1800,
-          "retirement": 4126.17,
+          "retirement": 4300.67,
           "disability": 4126.17,
           "survivors": 4126.17,
           "taxMax": 72600,
@@ -173,7 +173,7 @@
         {
           "year": 2000,
           "earnings": 1900,
-          "retirement": 4127.17,
+          "retirement": 4301.71,
           "disability": 4127.17,
           "survivors": 4127.17,
           "taxMax": 76200,
@@ -182,263 +182,263 @@
         },
         {
           "year": 2001,
-          "earnings": 15900,
-          "retirement": 33733.16,
-          "disability": 33733.16,
-          "survivors": 33733.16,
+          "earnings": 15800,
+          "retirement": 34938.58,
+          "disability": 33521,
+          "survivors": 33521,
           "taxMax": 80400,
           "cola": 2.6,
           "awi": 32921.92
         },
         {
           "year": 2002,
-          "earnings": 16400,
-          "retirement": 34448.47,
-          "disability": 34448.47,
-          "survivors": 34448.47,
+          "earnings": 16300,
+          "retirement": 35686.34,
+          "disability": 34238.42,
+          "survivors": 34238.42,
           "taxMax": 84900,
           "cola": 1.4,
           "awi": 33252.09
         },
         {
           "year": 2003,
-          "earnings": 17100,
-          "retirement": 35061.74,
-          "disability": 35061.74,
-          "survivors": 35061.74,
+          "earnings": 17000,
+          "retirement": 36330.76,
+          "disability": 34856.7,
+          "survivors": 34856.7,
           "taxMax": 87000,
           "cola": 2.1,
           "awi": 34064.95
         },
         {
           "year": 2004,
-          "earnings": 18300,
-          "retirement": 35855.38,
-          "disability": 35855.38,
-          "survivors": 35855.38,
+          "earnings": 18200,
+          "retirement": 37167.46,
+          "disability": 35659.45,
+          "survivors": 35659.45,
           "taxMax": 87900,
           "cola": 2.7,
           "awi": 35648.55
         },
         {
           "year": 2005,
-          "earnings": 19300,
-          "retirement": 36479.88,
-          "disability": 36479.88,
-          "survivors": 36479.88,
+          "earnings": 19200,
+          "retirement": 37825.58,
+          "disability": 36290.86,
+          "survivors": 36290.86,
           "taxMax": 90000,
           "cola": 4.1,
           "awi": 36952.94
         },
         {
           "year": 2006,
-          "earnings": 20600,
-          "retirement": 37226.05,
-          "disability": 37226.05,
-          "survivors": 37226.05,
+          "earnings": 20500,
+          "retirement": 38611.96,
+          "disability": 37045.34,
+          "survivors": 37045.34,
           "taxMax": 94200,
           "cola": 3.3,
           "awi": 38651.41
         },
         {
           "year": 2007,
-          "earnings": 22000,
-          "retirement": 38030.1,
-          "disability": 38030.1,
-          "survivors": 38030.1,
+          "earnings": 21900,
+          "retirement": 39458.19,
+          "disability": 37857.24,
+          "survivors": 37857.24,
           "taxMax": 97500,
           "cola": 2.3,
           "awi": 40405.48
         },
         {
           "year": 2008,
-          "earnings": 22900,
-          "retirement": 38695.72,
-          "disability": 38695.72,
-          "survivors": 38695.72,
+          "earnings": 22800,
+          "retirement": 40156.01,
+          "disability": 38526.74,
+          "survivors": 38526.74,
           "taxMax": 102000,
           "cola": 5.8,
           "awi": 41334.97
         },
         {
           "year": 2009,
-          "earnings": 23100,
-          "retirement": 39631.34,
-          "disability": 39631.34,
-          "survivors": 39631.34,
+          "earnings": 22900,
+          "retirement": 40949.68,
+          "disability": 39288.21,
+          "survivors": 39288.21,
           "taxMax": 106800,
           "cola": 0,
           "awi": 40711.61
         },
         {
           "year": 2010,
-          "earnings": 24100,
-          "retirement": 40392.31,
-          "disability": 40392.31,
-          "survivors": 40392.31,
+          "earnings": 23900,
+          "retirement": 41751.09,
+          "disability": 40057.11,
+          "survivors": 40057.11,
           "taxMax": 106800,
           "cola": 0,
           "awi": 41673.83
         },
         {
           "year": 2011,
-          "earnings": 25300,
-          "retirement": 41115.27,
-          "disability": 41115.27,
-          "survivors": 41115.27,
+          "earnings": 25200,
+          "retirement": 42684.62,
+          "disability": 40952.76,
+          "survivors": 40952.76,
           "taxMax": 106800,
           "cola": 3.6,
           "awi": 42979.61
         },
         {
           "year": 2012,
-          "earnings": 26600,
-          "retirement": 41918.97,
-          "disability": 41918.97,
-          "survivors": 41918.97,
+          "earnings": 26500,
+          "retirement": 43527.44,
+          "disability": 41761.38,
+          "survivors": 41761.38,
           "taxMax": 110100,
           "cola": 1.7,
           "awi": 44321.67
         },
         {
           "year": 2013,
-          "earnings": 27500,
-          "retirement": 42790.36,
-          "disability": 42790.36,
-          "survivors": 42790.36,
+          "earnings": 27400,
+          "retirement": 44437.75,
+          "disability": 42634.76,
+          "survivors": 42634.76,
           "taxMax": 113700,
           "cola": 1.5,
           "awi": 44888.16
         },
         {
           "year": 2014,
-          "earnings": 29100,
-          "retirement": 43727.81,
-          "disability": 43727.81,
-          "survivors": 43727.81,
+          "earnings": 28900,
+          "retirement": 45263.79,
+          "disability": 43427.28,
+          "survivors": 43427.28,
           "taxMax": 117000,
           "cola": 1.7,
           "awi": 46481.52
         },
         {
           "year": 2015,
-          "earnings": 30700,
-          "retirement": 44581.1,
-          "disability": 44581.1,
-          "survivors": 44581.1,
+          "earnings": 30500,
+          "retirement": 46163.69,
+          "disability": 44290.67,
+          "survivors": 44290.67,
           "taxMax": 118500,
           "cola": 0,
           "awi": 48098.63
         },
         {
           "year": 2016,
-          "earnings": 31600,
-          "retirement": 45375.29,
-          "disability": 45375.29,
-          "survivors": 45375.29,
+          "earnings": 31500,
+          "retirement": 47144.51,
+          "disability": 45231.7,
+          "survivors": 45231.7,
           "taxMax": 118500,
           "cola": 0.3,
           "awi": 48642.15
         },
         {
           "year": 2017,
-          "earnings": 33400,
-          "retirement": 46359.06,
-          "disability": 46359.06,
-          "survivors": 46359.06,
+          "earnings": 33200,
+          "retirement": 48030.21,
+          "disability": 46081.46,
+          "survivors": 46081.46,
           "taxMax": 127200,
           "cola": 2,
           "awi": 50321.89
         },
         {
           "year": 2018,
-          "earnings": 35300,
-          "retirement": 47282.5,
-          "disability": 47282.5,
-          "survivors": 47282.5,
+          "earnings": 35100,
+          "retirement": 49002.83,
+          "disability": 47014.61,
+          "survivors": 47014.61,
           "taxMax": 128400,
           "cola": 2.8,
           "awi": 52145.8
         },
         {
           "year": 2019,
-          "earnings": 37300,
-          "retirement": 48156.7,
-          "disability": 48156.7,
-          "survivors": 48156.7,
+          "earnings": 37200,
+          "retirement": 50058.65,
+          "disability": 48027.59,
+          "survivors": 48027.59,
           "taxMax": 132900,
           "cola": 1.6,
           "awi": 54099.99
         },
         {
           "year": 2020,
-          "earnings": 39200,
-          "retirement": 49219.03,
-          "disability": 49219.03,
-          "survivors": 49219.03,
+          "earnings": 39000,
+          "retirement": 51038.73,
+          "disability": 48967.91,
+          "survivors": 48967.91,
           "taxMax": 137700,
           "cola": 1.3,
           "awi": 55628.6
         },
         {
           "year": 2021,
-          "earnings": 43500,
-          "retirement": 50158.02,
-          "disability": 50158.02,
-          "survivors": 50158.02,
+          "earnings": 43300,
+          "retirement": 52038.81,
+          "disability": 49927.41,
+          "survivors": 49927.41,
           "taxMax": 142800,
           "cola": 5.9,
           "awi": 60575.07
         },
         {
           "year": 2022,
-          "earnings": 46700,
-          "retirement": 51129.84,
-          "disability": 51129.84,
-          "survivors": 51129.84,
+          "earnings": 46500,
+          "retirement": 53063.85,
+          "disability": 50910.87,
+          "survivors": 50910.87,
           "taxMax": 147000,
           "cola": 8.7,
           "awi": 63795.13
         },
         {
           "year": 2023,
-          "earnings": 49800,
-          "retirement": 52210.53,
-          "disability": 52210.53,
-          "survivors": 52210.53,
+          "earnings": 49500,
+          "retirement": 54090.65,
+          "disability": 51896,
+          "survivors": 51896,
           "taxMax": 160200,
           "cola": 3.2,
           "awi": 66621.8
         },
         {
           "year": 2024,
-          "earnings": 53200,
-          "retirement": 53200,
-          "disability": 53200,
-          "survivors": 53200,
+          "earnings": 53000,
+          "retirement": 55241.33,
+          "disability": 53000,
+          "survivors": 53000,
           "taxMax": 168600,
           "cola": 2.5,
           "awi": 69846.57
         },
         {
           "year": 2025,
-          "earnings": 56500,
-          "retirement": 56500,
-          "disability": 56500,
-          "survivors": 56500,
+          "earnings": 56300,
+          "retirement": 56300,
+          "disability": 56300,
+          "survivors": 56300,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
           "earnings": 60000,
           "retirement": 60000,
           "disability": 0,
-          "survivors": 0,
+          "survivors": 55000,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         },
         {
           "year": 2027,
@@ -448,7 +448,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 78726.01
+          "awi": 79129.58
         },
         {
           "year": 2028,
@@ -458,7 +458,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 81961.66
+          "awi": 82415.08
         },
         {
           "year": 2029,
@@ -468,7 +468,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 85192.51
+          "awi": 85963.25
         },
         {
           "year": 2030,
@@ -478,7 +478,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 88504.52
+          "awi": 89852.84
         },
         {
           "year": 2031,
@@ -488,7 +488,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 91972.1
+          "awi": 93915.43
         },
         {
           "year": 2032,
@@ -498,7 +498,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 95603.03
+          "awi": 98033.44
         },
         {
           "year": 2033,
@@ -508,7 +508,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 99388.98
+          "awi": 102173.69
         },
         {
           "year": 2034,
@@ -518,7 +518,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 103223.01
+          "awi": 106176.27
         },
         {
           "year": 2035,
@@ -528,7 +528,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 107067.91
+          "awi": 110238.81
         },
         {
           "year": 2036,
@@ -538,7 +538,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 110976.98
+          "awi": 114329.99
         },
         {
           "year": 2037,
@@ -548,7 +548,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 115038.1
+          "awi": 118504.33
         },
         {
           "year": 2038,
@@ -558,7 +558,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 119254.98
+          "awi": 122836.63
         },
         {
           "year": 2039,
@@ -568,7 +568,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 123644.02
+          "awi": 127339.91
         },
         {
           "year": 2040,
@@ -578,7 +578,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 128166.22
+          "awi": 131981.69
         },
         {
           "year": 2041,
@@ -588,7 +588,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 132822.3
+          "awi": 136781.67
         },
         {
           "year": 2042,
@@ -598,7 +598,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 137636.24
+          "awi": 141748.66
         },
         {
           "year": 2043,
@@ -608,7 +608,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 142597.93
+          "awi": 146877.47
         },
         {
           "year": 2044,
@@ -618,11 +618,11 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 147699.4
+          "awi": 152175.94
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   },
   {
     "testInput": {
@@ -634,13 +634,13 @@
       "currentlyRetired": false
     },
     "testResults": {
-      "totalResult": "2,119.00",
+      "totalResult": "2,166.00",
       "survivorBenefits": {
-        "disability": "$2,158.00",
-        "survivingChild": "$1,618.00",
-        "careGivingSpouse": "$1,618.00",
-        "normalRetirementSpouse": "$2,158.00",
-        "familyMaximum": "$3,866.10"
+        "disability": "$2,181.00",
+        "survivingChild": "$1,657.00",
+        "careGivingSpouse": "$1,657.00",
+        "normalRetirementSpouse": "$2,209.00",
+        "familyMaximum": "$3,922.00"
       },
       "earningsHistory": [
         {
@@ -661,103 +661,103 @@
         },
         {
           "year": 2001,
-          "earnings": 18600
+          "earnings": 18500
         },
         {
           "year": 2002,
-          "earnings": 19100
+          "earnings": 19000
         },
         {
           "year": 2003,
-          "earnings": 20000
+          "earnings": 19900
         },
         {
           "year": 2004,
-          "earnings": 21300
+          "earnings": 21200
         },
         {
           "year": 2005,
-          "earnings": 22600
+          "earnings": 22400
         },
         {
           "year": 2006,
-          "earnings": 24100
+          "earnings": 23900
         },
         {
           "year": 2007,
-          "earnings": 25700
+          "earnings": 25500
         },
         {
           "year": 2008,
-          "earnings": 26800
+          "earnings": 26600
         },
         {
           "year": 2009,
-          "earnings": 26900
+          "earnings": 26800
         },
         {
           "year": 2010,
-          "earnings": 28100
+          "earnings": 27900
         },
         {
           "year": 2011,
-          "earnings": 29500
+          "earnings": 29400
         },
         {
           "year": 2012,
-          "earnings": 31100
+          "earnings": 30900
         },
         {
           "year": 2013,
-          "earnings": 32100
+          "earnings": 31900
         },
         {
           "year": 2014,
-          "earnings": 33900
+          "earnings": 33700
         },
         {
           "year": 2015,
-          "earnings": 35800
+          "earnings": 35600
         },
         {
           "year": 2016,
-          "earnings": 36900
+          "earnings": 36700
         },
         {
           "year": 2017,
-          "earnings": 39000
+          "earnings": 38800
         },
         {
           "year": 2018,
-          "earnings": 41200
+          "earnings": 41000
         },
         {
           "year": 2019,
-          "earnings": 43600
+          "earnings": 43300
         },
         {
           "year": 2020,
-          "earnings": 45700
+          "earnings": 45500
         },
         {
           "year": 2021,
-          "earnings": 50800
+          "earnings": 50500
         },
         {
           "year": 2022,
-          "earnings": 54500
+          "earnings": 54200
         },
         {
           "year": 2023,
-          "earnings": 58100
+          "earnings": 57800
         },
         {
           "year": 2024,
-          "earnings": 62100
+          "earnings": 61800
         },
         {
           "year": 2025,
-          "earnings": 65900
+          "earnings": 65700
         },
         {
           "year": 2026,
@@ -768,7 +768,7 @@
         {
           "year": 1997,
           "earnings": 1800,
-          "retirement": 4584.11,
+          "retirement": 4777.97,
           "disability": 4584.11,
           "survivors": 4584.11,
           "taxMax": 65400,
@@ -778,7 +778,7 @@
         {
           "year": 1998,
           "earnings": 1900,
-          "retirement": 4598.12,
+          "retirement": 4792.58,
           "disability": 4598.12,
           "survivors": 4598.12,
           "taxMax": 68400,
@@ -788,7 +788,7 @@
         {
           "year": 1999,
           "earnings": 2100,
-          "retirement": 4813.87,
+          "retirement": 5017.44,
           "disability": 4813.87,
           "survivors": 4813.87,
           "taxMax": 72600,
@@ -798,7 +798,7 @@
         {
           "year": 2000,
           "earnings": 2200,
-          "retirement": 4778.83,
+          "retirement": 4980.92,
           "disability": 4778.83,
           "survivors": 4778.83,
           "taxMax": 76200,
@@ -807,263 +807,263 @@
         },
         {
           "year": 2001,
-          "earnings": 18600,
-          "retirement": 39461.43,
-          "disability": 39461.43,
-          "survivors": 39461.43,
+          "earnings": 18500,
+          "retirement": 40909.1,
+          "disability": 39249.28,
+          "survivors": 39249.28,
           "taxMax": 80400,
           "cola": 2.6,
           "awi": 32921.92
         },
         {
           "year": 2002,
-          "earnings": 19100,
-          "retirement": 40119.87,
-          "disability": 40119.87,
-          "survivors": 40119.87,
+          "earnings": 19000,
+          "retirement": 41597.57,
+          "disability": 39909.82,
+          "survivors": 39909.82,
           "taxMax": 84900,
           "cola": 1.4,
           "awi": 33252.09
         },
         {
           "year": 2003,
-          "earnings": 20000,
-          "retirement": 41007.88,
-          "disability": 41007.88,
-          "survivors": 41007.88,
+          "earnings": 19900,
+          "retirement": 42528.36,
+          "disability": 40802.84,
+          "survivors": 40802.84,
           "taxMax": 87000,
           "cola": 2.1,
           "awi": 34064.95
         },
         {
           "year": 2004,
-          "earnings": 21300,
-          "retirement": 41733.31,
-          "disability": 41733.31,
-          "survivors": 41733.31,
+          "earnings": 21200,
+          "retirement": 43293.96,
+          "disability": 41537.38,
+          "survivors": 41537.38,
           "taxMax": 87900,
           "cola": 2.7,
           "awi": 35648.55
         },
         {
           "year": 2005,
-          "earnings": 22600,
-          "retirement": 42717.37,
-          "disability": 42717.37,
-          "survivors": 42717.37,
+          "earnings": 22400,
+          "retirement": 44129.84,
+          "disability": 42339.34,
+          "survivors": 42339.34,
           "taxMax": 90000,
           "cola": 4.1,
           "awi": 36952.94
         },
         {
           "year": 2006,
-          "earnings": 24100,
-          "retirement": 43550.86,
-          "disability": 43550.86,
-          "survivors": 43550.86,
+          "earnings": 23900,
+          "retirement": 45015.9,
+          "disability": 43189.45,
+          "survivors": 43189.45,
           "taxMax": 94200,
           "cola": 3.3,
           "awi": 38651.41
         },
         {
           "year": 2007,
-          "earnings": 25700,
-          "retirement": 44426.07,
-          "disability": 44426.07,
-          "survivors": 44426.07,
+          "earnings": 25500,
+          "retirement": 45944.47,
+          "disability": 44080.35,
+          "survivors": 44080.35,
           "taxMax": 97500,
           "cola": 2.3,
           "awi": 40405.48
         },
         {
           "year": 2008,
-          "earnings": 26800,
-          "retirement": 45285.82,
-          "disability": 45285.82,
-          "survivors": 45285.82,
+          "earnings": 26600,
+          "retirement": 46848.68,
+          "disability": 44947.87,
+          "survivors": 44947.87,
           "taxMax": 102000,
           "cola": 5.8,
           "awi": 41334.97
         },
         {
           "year": 2009,
-          "earnings": 26900,
-          "retirement": 46150.78,
-          "disability": 46150.78,
-          "survivors": 46150.78,
+          "earnings": 26800,
+          "retirement": 47923.65,
+          "disability": 45979.22,
+          "survivors": 45979.22,
           "taxMax": 106800,
           "cola": 0,
           "awi": 40711.61
         },
         {
           "year": 2010,
-          "earnings": 28100,
-          "retirement": 47096.43,
-          "disability": 47096.43,
-          "survivors": 47096.43,
+          "earnings": 27900,
+          "retirement": 48738.72,
+          "disability": 46761.22,
+          "survivors": 46761.22,
           "taxMax": 106800,
           "cola": 0,
           "awi": 41673.83
         },
         {
           "year": 2011,
-          "earnings": 29500,
-          "retirement": 47940.73,
-          "disability": 47940.73,
-          "survivors": 47940.73,
+          "earnings": 29400,
+          "retirement": 49798.72,
+          "disability": 47778.22,
+          "survivors": 47778.22,
           "taxMax": 106800,
           "cola": 3.6,
           "awi": 42979.61
         },
         {
           "year": 2012,
-          "earnings": 31100,
-          "retirement": 49010.53,
-          "disability": 49010.53,
-          "survivors": 49010.53,
+          "earnings": 30900,
+          "retirement": 50754.64,
+          "disability": 48695.35,
+          "survivors": 48695.35,
           "taxMax": 110100,
           "cola": 1.7,
           "awi": 44321.67
         },
         {
           "year": 2013,
-          "earnings": 32100,
-          "retirement": 49948.02,
-          "disability": 49948.02,
-          "survivors": 49948.02,
+          "earnings": 31900,
+          "retirement": 51735.93,
+          "disability": 49636.82,
+          "survivors": 49636.82,
           "taxMax": 113700,
           "cola": 1.5,
           "awi": 44888.16
         },
         {
           "year": 2014,
-          "earnings": 33900,
-          "retirement": 50940.65,
-          "disability": 50940.65,
-          "survivors": 50940.65,
+          "earnings": 33700,
+          "retirement": 52781.65,
+          "disability": 50640.11,
+          "survivors": 50640.11,
           "taxMax": 117000,
           "cola": 1.7,
           "awi": 46481.52
         },
         {
           "year": 2015,
-          "earnings": 35800,
-          "retirement": 51987.08,
-          "disability": 51987.08,
-          "survivors": 51987.08,
+          "earnings": 35600,
+          "retirement": 53882.86,
+          "disability": 51696.65,
+          "survivors": 51696.65,
           "taxMax": 118500,
           "cola": 0,
           "awi": 48098.63
         },
         {
           "year": 2016,
-          "earnings": 36900,
-          "retirement": 52985.7,
-          "disability": 52985.7,
-          "survivors": 52985.7,
+          "earnings": 36700,
+          "retirement": 54927.1,
+          "disability": 52698.52,
+          "survivors": 52698.52,
           "taxMax": 118500,
           "cola": 0.3,
           "awi": 48642.15
         },
         {
           "year": 2017,
-          "earnings": 39000,
-          "retirement": 54131.83,
-          "disability": 54131.83,
-          "survivors": 54131.83,
+          "earnings": 38800,
+          "retirement": 56131.69,
+          "disability": 53854.24,
+          "survivors": 53854.24,
           "taxMax": 127200,
           "cola": 2,
           "awi": 50321.89
         },
         {
           "year": 2018,
-          "earnings": 41200,
-          "retirement": 55185.24,
-          "disability": 55185.24,
-          "survivors": 55185.24,
+          "earnings": 41000,
+          "retirement": 57239.77,
+          "disability": 54917.35,
+          "survivors": 54917.35,
           "taxMax": 128400,
           "cola": 2.8,
           "awi": 52145.8
         },
         {
           "year": 2019,
-          "earnings": 43600,
-          "retirement": 56290.41,
-          "disability": 56290.41,
-          "survivors": 56290.41,
+          "earnings": 43300,
+          "retirement": 58267.19,
+          "disability": 55903.09,
+          "survivors": 55903.09,
           "taxMax": 132900,
           "cola": 1.6,
           "awi": 54099.99
         },
         {
           "year": 2020,
-          "earnings": 45700,
-          "retirement": 57380.34,
-          "disability": 57380.34,
-          "survivors": 57380.34,
+          "earnings": 45500,
+          "retirement": 59545.18,
+          "disability": 57129.23,
+          "survivors": 57129.23,
           "taxMax": 137700,
           "cola": 1.3,
           "awi": 55628.6
         },
         {
           "year": 2021,
-          "earnings": 50800,
-          "retirement": 58575.35,
-          "disability": 58575.35,
-          "survivors": 58575.35,
+          "earnings": 50500,
+          "retirement": 60691.91,
+          "disability": 58229.43,
+          "survivors": 58229.43,
           "taxMax": 142800,
           "cola": 5.9,
           "awi": 60575.07
         },
         {
           "year": 2022,
-          "earnings": 54500,
-          "retirement": 59669.73,
-          "disability": 59669.73,
-          "survivors": 59669.73,
+          "earnings": 54200,
+          "retirement": 61850.77,
+          "disability": 59341.27,
+          "survivors": 59341.27,
           "taxMax": 147000,
           "cola": 8.7,
           "awi": 63795.13
         },
         {
           "year": 2023,
-          "earnings": 58100,
-          "retirement": 60912.28,
-          "disability": 60912.28,
-          "survivors": 60912.28,
+          "earnings": 57800,
+          "retirement": 63160.39,
+          "disability": 60597.76,
+          "survivors": 60597.76,
           "taxMax": 160200,
           "cola": 3.2,
           "awi": 66621.8
         },
         {
           "year": 2024,
-          "earnings": 62100,
-          "retirement": 62100,
-          "disability": 62100,
-          "survivors": 62100,
+          "earnings": 61800,
+          "retirement": 64413.48,
+          "disability": 61800,
+          "survivors": 61800,
           "taxMax": 168600,
           "cola": 2.5,
           "awi": 69846.57
         },
         {
           "year": 2025,
-          "earnings": 65900,
-          "retirement": 65900,
-          "disability": 65900,
-          "survivors": 65900,
+          "earnings": 65700,
+          "retirement": 65700,
+          "disability": 65700,
+          "survivors": 65700,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
           "earnings": 70000,
           "retirement": 70000,
           "disability": 0,
-          "survivors": 0,
+          "survivors": 64166.67,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         },
         {
           "year": 2027,
@@ -1073,7 +1073,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 78726.01
+          "awi": 79129.58
         },
         {
           "year": 2028,
@@ -1083,7 +1083,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 81961.66
+          "awi": 82415.08
         },
         {
           "year": 2029,
@@ -1093,7 +1093,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 85192.51
+          "awi": 85963.25
         },
         {
           "year": 2030,
@@ -1103,7 +1103,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 88504.52
+          "awi": 89852.84
         },
         {
           "year": 2031,
@@ -1113,7 +1113,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 91972.1
+          "awi": 93915.43
         },
         {
           "year": 2032,
@@ -1123,7 +1123,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 95603.03
+          "awi": 98033.44
         },
         {
           "year": 2033,
@@ -1133,7 +1133,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 99388.98
+          "awi": 102173.69
         },
         {
           "year": 2034,
@@ -1143,7 +1143,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 103223.01
+          "awi": 106176.27
         },
         {
           "year": 2035,
@@ -1153,7 +1153,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 107067.91
+          "awi": 110238.81
         },
         {
           "year": 2036,
@@ -1163,7 +1163,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 110976.98
+          "awi": 114329.99
         },
         {
           "year": 2037,
@@ -1173,7 +1173,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 115038.1
+          "awi": 118504.33
         },
         {
           "year": 2038,
@@ -1183,7 +1183,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 119254.98
+          "awi": 122836.63
         },
         {
           "year": 2039,
@@ -1193,7 +1193,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 123644.02
+          "awi": 127339.91
         },
         {
           "year": 2040,
@@ -1203,7 +1203,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 128166.22
+          "awi": 131981.69
         },
         {
           "year": 2041,
@@ -1213,7 +1213,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 132822.3
+          "awi": 136781.67
         },
         {
           "year": 2042,
@@ -1223,7 +1223,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 137636.24
+          "awi": 141748.66
         },
         {
           "year": 2043,
@@ -1233,7 +1233,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 142597.93
+          "awi": 146877.47
         },
         {
           "year": 2044,
@@ -1243,11 +1243,11 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 147699.4
+          "awi": 152175.94
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   },
   {
     "testInput": {
@@ -1259,13 +1259,13 @@
       "currentlyRetired": false
     },
     "testResults": {
-      "totalResult": "2,328.00",
+      "totalResult": "2,378.00",
       "survivorBenefits": {
-        "disability": "$2,359.00",
-        "survivingChild": "$1,769.00",
-        "careGivingSpouse": "$1,769.00",
-        "normalRetirementSpouse": "$2,359.00",
-        "familyMaximum": "$4,413.60"
+        "disability": "$2,382.00",
+        "survivingChild": "$1,810.00",
+        "careGivingSpouse": "$1,810.00",
+        "normalRetirementSpouse": "$2,414.00",
+        "familyMaximum": "$4,479.00"
       },
       "earningsHistory": [
         {
@@ -1278,7 +1278,7 @@
         },
         {
           "year": 1999,
-          "earnings": 2400
+          "earnings": 2300
         },
         {
           "year": 2000,
@@ -1286,103 +1286,103 @@
         },
         {
           "year": 2001,
-          "earnings": 21200
+          "earnings": 21100
         },
         {
           "year": 2002,
-          "earnings": 21900
+          "earnings": 21700
         },
         {
           "year": 2003,
-          "earnings": 22800
+          "earnings": 22700
         },
         {
           "year": 2004,
-          "earnings": 24400
+          "earnings": 24300
         },
         {
           "year": 2005,
-          "earnings": 25800
+          "earnings": 25600
         },
         {
           "year": 2006,
-          "earnings": 27500
+          "earnings": 27400
         },
         {
           "year": 2007,
-          "earnings": 29300
+          "earnings": 29200
         },
         {
           "year": 2008,
-          "earnings": 30600
+          "earnings": 30400
         },
         {
           "year": 2009,
-          "earnings": 30700
+          "earnings": 30600
         },
         {
           "year": 2010,
-          "earnings": 32100
+          "earnings": 31900
         },
         {
           "year": 2011,
-          "earnings": 33800
+          "earnings": 33600
         },
         {
           "year": 2012,
-          "earnings": 35500
+          "earnings": 35300
         },
         {
           "year": 2013,
-          "earnings": 36700
+          "earnings": 36500
         },
         {
           "year": 2014,
-          "earnings": 38700
+          "earnings": 38600
         },
         {
           "year": 2015,
-          "earnings": 40900
+          "earnings": 40700
         },
         {
           "year": 2016,
-          "earnings": 42200
+          "earnings": 42000
         },
         {
           "year": 2017,
-          "earnings": 44500
+          "earnings": 44300
         },
         {
           "year": 2018,
-          "earnings": 47100
+          "earnings": 46800
         },
         {
           "year": 2019,
-          "earnings": 49800
+          "earnings": 49500
         },
         {
           "year": 2020,
-          "earnings": 52200
+          "earnings": 52000
         },
         {
           "year": 2021,
-          "earnings": 58000
+          "earnings": 57700
         },
         {
           "year": 2022,
-          "earnings": 62300
+          "earnings": 62000
         },
         {
           "year": 2023,
-          "earnings": 66400
+          "earnings": 66000
         },
         {
           "year": 2024,
-          "earnings": 71000
+          "earnings": 70600
         },
         {
           "year": 2025,
-          "earnings": 75300
+          "earnings": 75100
         },
         {
           "year": 2026,
@@ -1393,7 +1393,7 @@
         {
           "year": 1997,
           "earnings": 2000,
-          "retirement": 5093.46,
+          "retirement": 5308.86,
           "disability": 5093.46,
           "survivors": 5093.46,
           "taxMax": 65400,
@@ -1403,7 +1403,7 @@
         {
           "year": 1998,
           "earnings": 2200,
-          "retirement": 5324.14,
+          "retirement": 5549.3,
           "disability": 5324.14,
           "survivors": 5324.14,
           "taxMax": 68400,
@@ -1412,10 +1412,10 @@
         },
         {
           "year": 1999,
-          "earnings": 2400,
-          "retirement": 5501.56,
-          "disability": 5501.56,
-          "survivors": 5501.56,
+          "earnings": 2300,
+          "retirement": 5495.29,
+          "disability": 5272.33,
+          "survivors": 5272.33,
           "taxMax": 72600,
           "cola": 2.5,
           "awi": 30469.84
@@ -1423,7 +1423,7 @@
         {
           "year": 2000,
           "earnings": 2500,
-          "retirement": 5430.49,
+          "retirement": 5660.14,
           "disability": 5430.49,
           "survivors": 5430.49,
           "taxMax": 76200,
@@ -1432,263 +1432,263 @@
         },
         {
           "year": 2001,
-          "earnings": 21200,
-          "retirement": 44977.55,
-          "disability": 44977.55,
-          "survivors": 44977.55,
+          "earnings": 21100,
+          "retirement": 46658.49,
+          "disability": 44765.39,
+          "survivors": 44765.39,
           "taxMax": 80400,
           "cola": 2.6,
           "awi": 32921.92
         },
         {
           "year": 2002,
-          "earnings": 21900,
-          "retirement": 46001.32,
-          "disability": 46001.32,
-          "survivors": 46001.32,
+          "earnings": 21700,
+          "retirement": 47508.81,
+          "disability": 45581.21,
+          "survivors": 45581.21,
           "taxMax": 84900,
           "cola": 1.4,
           "awi": 33252.09
         },
         {
           "year": 2003,
-          "earnings": 22800,
-          "retirement": 46748.98,
-          "disability": 46748.98,
-          "survivors": 46748.98,
+          "earnings": 22700,
+          "retirement": 48512.25,
+          "disability": 46543.94,
+          "survivors": 46543.94,
           "taxMax": 87000,
           "cola": 2.1,
           "awi": 34064.95
         },
         {
           "year": 2004,
-          "earnings": 24400,
-          "retirement": 47807.17,
-          "disability": 47807.17,
-          "survivors": 47807.17,
+          "earnings": 24300,
+          "retirement": 49624.68,
+          "disability": 47611.24,
+          "survivors": 47611.24,
           "taxMax": 87900,
           "cola": 2.7,
           "awi": 35648.55
         },
         {
           "year": 2005,
-          "earnings": 25800,
-          "retirement": 48765.85,
-          "disability": 48765.85,
-          "survivors": 48765.85,
+          "earnings": 25600,
+          "retirement": 50434.1,
+          "disability": 48387.82,
+          "survivors": 48387.82,
           "taxMax": 90000,
           "cola": 4.1,
           "awi": 36952.94
         },
         {
           "year": 2006,
-          "earnings": 27500,
-          "retirement": 49694.97,
-          "disability": 49694.97,
-          "survivors": 49694.97,
+          "earnings": 27400,
+          "retirement": 51608.18,
+          "disability": 49514.26,
+          "survivors": 49514.26,
           "taxMax": 94200,
           "cola": 3.3,
           "awi": 38651.41
         },
         {
           "year": 2007,
-          "earnings": 29300,
-          "retirement": 50649.18,
-          "disability": 50649.18,
-          "survivors": 50649.18,
+          "earnings": 29200,
+          "retirement": 52610.92,
+          "disability": 50476.32,
+          "survivors": 50476.32,
           "taxMax": 97500,
           "cola": 2.3,
           "awi": 40405.48
         },
         {
           "year": 2008,
-          "earnings": 30600,
-          "retirement": 51706.95,
-          "disability": 51706.95,
-          "survivors": 51706.95,
+          "earnings": 30400,
+          "retirement": 53541.35,
+          "disability": 51368.99,
+          "survivors": 51368.99,
           "taxMax": 102000,
           "cola": 5.8,
           "awi": 41334.97
         },
         {
           "year": 2009,
-          "earnings": 30700,
-          "retirement": 52670.23,
-          "disability": 52670.23,
-          "survivors": 52670.23,
+          "earnings": 30600,
+          "retirement": 54718.79,
+          "disability": 52498.66,
+          "survivors": 52498.66,
           "taxMax": 106800,
           "cola": 0,
           "awi": 40711.61
         },
         {
           "year": 2010,
-          "earnings": 32100,
-          "retirement": 53800.55,
-          "disability": 53800.55,
-          "survivors": 53800.55,
+          "earnings": 31900,
+          "retirement": 55726.35,
+          "disability": 53465.34,
+          "survivors": 53465.34,
           "taxMax": 106800,
           "cola": 0,
           "awi": 41673.83
         },
         {
           "year": 2011,
-          "earnings": 33800,
-          "retirement": 54928.7,
-          "disability": 54928.7,
-          "survivors": 54928.7,
+          "earnings": 33600,
+          "retirement": 56912.83,
+          "disability": 54603.68,
+          "survivors": 54603.68,
           "taxMax": 106800,
           "cola": 3.6,
           "awi": 42979.61
         },
         {
           "year": 2012,
-          "earnings": 35500,
-          "retirement": 55944.49,
-          "disability": 55944.49,
-          "survivors": 55944.49,
+          "earnings": 35300,
+          "retirement": 57981.83,
+          "disability": 55629.31,
+          "survivors": 55629.31,
           "taxMax": 110100,
           "cola": 1.7,
           "awi": 44321.67
         },
         {
           "year": 2013,
-          "earnings": 36700,
-          "retirement": 57105.68,
-          "disability": 57105.68,
-          "survivors": 57105.68,
+          "earnings": 36500,
+          "retirement": 59196.28,
+          "disability": 56794.48,
+          "survivors": 56794.48,
           "taxMax": 113700,
           "cola": 1.5,
           "awi": 44888.16
         },
         {
           "year": 2014,
-          "earnings": 38700,
-          "retirement": 58153.48,
-          "disability": 58153.48,
-          "survivors": 58153.48,
+          "earnings": 38600,
+          "retirement": 60456.13,
+          "disability": 58003.22,
+          "survivors": 58003.22,
           "taxMax": 117000,
           "cola": 1.7,
           "awi": 46481.52
         },
         {
           "year": 2015,
-          "earnings": 40900,
-          "retirement": 59393.06,
-          "disability": 59393.06,
-          "survivors": 59393.06,
+          "earnings": 40700,
+          "retirement": 61602.03,
+          "disability": 59102.63,
+          "survivors": 59102.63,
           "taxMax": 118500,
           "cola": 0,
           "awi": 48098.63
         },
         {
           "year": 2016,
-          "earnings": 42200,
-          "retirement": 60596.11,
-          "disability": 60596.11,
-          "survivors": 60596.11,
+          "earnings": 42000,
+          "retirement": 62859.35,
+          "disability": 60308.93,
+          "survivors": 60308.93,
           "taxMax": 118500,
           "cola": 0.3,
           "awi": 48642.15
         },
         {
           "year": 2017,
-          "earnings": 44500,
-          "retirement": 61765.81,
-          "disability": 61765.81,
-          "survivors": 61765.81,
+          "earnings": 44300,
+          "retirement": 64088.5,
+          "disability": 61488.21,
+          "survivors": 61488.21,
           "taxMax": 127200,
           "cola": 2,
           "awi": 50321.89
         },
         {
           "year": 2018,
-          "earnings": 47100,
-          "retirement": 63087.98,
-          "disability": 63087.98,
-          "survivors": 63087.98,
+          "earnings": 46800,
+          "retirement": 65337.1,
+          "disability": 62686.15,
+          "survivors": 62686.15,
           "taxMax": 128400,
           "cola": 2.8,
           "awi": 52145.8
         },
         {
           "year": 2019,
-          "earnings": 49800,
-          "retirement": 64295.01,
-          "disability": 64295.01,
-          "survivors": 64295.01,
+          "earnings": 49500,
+          "retirement": 66610.3,
+          "disability": 63907.69,
+          "survivors": 63907.69,
           "taxMax": 132900,
           "cola": 1.6,
           "awi": 54099.99
         },
         {
           "year": 2020,
-          "earnings": 52200,
-          "retirement": 65541.66,
-          "disability": 65541.66,
-          "survivors": 65541.66,
+          "earnings": 52000,
+          "retirement": 68051.63,
+          "disability": 65290.55,
+          "survivors": 65290.55,
           "taxMax": 137700,
           "cola": 1.3,
           "awi": 55628.6
         },
         {
           "year": 2021,
-          "earnings": 58000,
-          "retirement": 66877.36,
-          "disability": 66877.36,
-          "survivors": 66877.36,
+          "earnings": 57700,
+          "retirement": 69345.01,
+          "disability": 66531.45,
+          "survivors": 66531.45,
           "taxMax": 142800,
           "cola": 5.9,
           "awi": 60575.07
         },
         {
           "year": 2022,
-          "earnings": 62300,
-          "retirement": 68209.62,
-          "disability": 68209.62,
-          "survivors": 68209.62,
+          "earnings": 62000,
+          "retirement": 70751.8,
+          "disability": 67881.16,
+          "survivors": 67881.16,
           "taxMax": 147000,
           "cola": 8.7,
           "awi": 63795.13
         },
         {
           "year": 2023,
-          "earnings": 66400,
-          "retirement": 69614.03,
-          "disability": 69614.03,
-          "survivors": 69614.03,
+          "earnings": 66000,
+          "retirement": 72120.86,
+          "disability": 69194.67,
+          "survivors": 69194.67,
           "taxMax": 160200,
           "cola": 3.2,
           "awi": 66621.8
         },
         {
           "year": 2024,
-          "earnings": 71000,
-          "retirement": 71000,
-          "disability": 71000,
-          "survivors": 71000,
+          "earnings": 70600,
+          "retirement": 73585.62,
+          "disability": 70600,
+          "survivors": 70600,
           "taxMax": 168600,
           "cola": 2.5,
           "awi": 69846.57
         },
         {
           "year": 2025,
-          "earnings": 75300,
-          "retirement": 75300,
-          "disability": 75300,
-          "survivors": 75300,
+          "earnings": 75100,
+          "retirement": 75100,
+          "disability": 75100,
+          "survivors": 75100,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
           "earnings": 80000,
           "retirement": 80000,
           "disability": 0,
-          "survivors": 0,
+          "survivors": 73333.33,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         },
         {
           "year": 2027,
@@ -1698,7 +1698,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 78726.01
+          "awi": 79129.58
         },
         {
           "year": 2028,
@@ -1708,7 +1708,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 81961.66
+          "awi": 82415.08
         },
         {
           "year": 2029,
@@ -1718,7 +1718,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 85192.51
+          "awi": 85963.25
         },
         {
           "year": 2030,
@@ -1728,7 +1728,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 88504.52
+          "awi": 89852.84
         },
         {
           "year": 2031,
@@ -1738,7 +1738,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 91972.1
+          "awi": 93915.43
         },
         {
           "year": 2032,
@@ -1748,7 +1748,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 95603.03
+          "awi": 98033.44
         },
         {
           "year": 2033,
@@ -1758,7 +1758,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 99388.98
+          "awi": 102173.69
         },
         {
           "year": 2034,
@@ -1768,7 +1768,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 103223.01
+          "awi": 106176.27
         },
         {
           "year": 2035,
@@ -1778,7 +1778,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 107067.91
+          "awi": 110238.81
         },
         {
           "year": 2036,
@@ -1788,7 +1788,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 110976.98
+          "awi": 114329.99
         },
         {
           "year": 2037,
@@ -1798,7 +1798,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 115038.1
+          "awi": 118504.33
         },
         {
           "year": 2038,
@@ -1808,7 +1808,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 119254.98
+          "awi": 122836.63
         },
         {
           "year": 2039,
@@ -1818,7 +1818,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 123644.02
+          "awi": 127339.91
         },
         {
           "year": 2040,
@@ -1828,7 +1828,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 128166.22
+          "awi": 131981.69
         },
         {
           "year": 2041,
@@ -1838,7 +1838,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 132822.3
+          "awi": 136781.67
         },
         {
           "year": 2042,
@@ -1848,7 +1848,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 137636.24
+          "awi": 141748.66
         },
         {
           "year": 2043,
@@ -1858,7 +1858,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 142597.93
+          "awi": 146877.47
         },
         {
           "year": 2044,
@@ -1868,11 +1868,11 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 147699.4
+          "awi": 152175.94
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   },
   {
     "testInput": {
@@ -1884,13 +1884,13 @@
       "currentlyRetired": false
     },
     "testResults": {
-      "totalResult": "3,662.00",
+      "totalResult": "3,765.00",
       "survivorBenefits": {
-        "disability": "$3,929.00",
-        "survivingChild": "$2,947.00",
-        "careGivingSpouse": "$2,947.00",
-        "normalRetirementSpouse": "$3,929.00",
-        "familyMaximum": "$6,876.50"
+        "disability": "$4,009.00",
+        "survivingChild": "$3,035.00",
+        "careGivingSpouse": "$3,035.00",
+        "normalRetirementSpouse": "$4,047.00",
+        "familyMaximum": "$7,082.30"
       },
       "earningsHistory": [
         {
@@ -1899,7 +1899,7 @@
         },
         {
           "year": 1998,
-          "earnings": 5500
+          "earnings": 5400
         },
         {
           "year": 1999,
@@ -1911,83 +1911,83 @@
         },
         {
           "year": 2001,
-          "earnings": 53000
+          "earnings": 52800
         },
         {
           "year": 2002,
-          "earnings": 54600
+          "earnings": 54400
         },
         {
           "year": 2003,
-          "earnings": 57100
+          "earnings": 56800
         },
         {
           "year": 2004,
-          "earnings": 60900
+          "earnings": 60600
         },
         {
           "year": 2005,
-          "earnings": 64400
+          "earnings": 64100
         },
         {
           "year": 2006,
-          "earnings": 68700
+          "earnings": 68400
         },
         {
           "year": 2007,
-          "earnings": 73300
+          "earnings": 72900
         },
         {
           "year": 2008,
-          "earnings": 76500
+          "earnings": 76100
         },
         {
           "year": 2009,
-          "earnings": 76800
+          "earnings": 76500
         },
         {
           "year": 2010,
-          "earnings": 80200
+          "earnings": 79800
         },
         {
           "year": 2011,
-          "earnings": 84400
+          "earnings": 84000
         },
         {
           "year": 2012,
-          "earnings": 88800
+          "earnings": 88300
         },
         {
           "year": 2013,
-          "earnings": 91700
+          "earnings": 91200
         },
         {
           "year": 2014,
-          "earnings": 96900
+          "earnings": 96400
         },
         {
           "year": 2015,
-          "earnings": 102200
+          "earnings": 101700
         },
         {
           "year": 2016,
-          "earnings": 105500
+          "earnings": 104900
         },
         {
           "year": 2017,
-          "earnings": 111300
+          "earnings": 110700
         },
         {
           "year": 2018,
-          "earnings": 117600
+          "earnings": 117000
         },
         {
           "year": 2019,
-          "earnings": 124500
+          "earnings": 123800
         },
         {
           "year": 2020,
-          "earnings": 130600
+          "earnings": 129900
         },
         {
           "year": 2021,
@@ -2018,7 +2018,7 @@
         {
           "year": 1997,
           "earnings": 5100,
-          "retirement": 12988.31,
+          "retirement": 13537.58,
           "disability": 12988.31,
           "survivors": 12988.31,
           "taxMax": 65400,
@@ -2027,10 +2027,10 @@
         },
         {
           "year": 1998,
-          "earnings": 5500,
-          "retirement": 13310.36,
-          "disability": 13310.36,
-          "survivors": 13310.36,
+          "earnings": 5400,
+          "retirement": 13621,
+          "disability": 13068.35,
+          "survivors": 13068.35,
           "taxMax": 68400,
           "cola": 1.3,
           "awi": 28861.44
@@ -2038,7 +2038,7 @@
         {
           "year": 1999,
           "earnings": 5900,
-          "retirement": 13524.68,
+          "retirement": 14096.63,
           "disability": 13524.68,
           "survivors": 13524.68,
           "taxMax": 72600,
@@ -2048,7 +2048,7 @@
         {
           "year": 2000,
           "earnings": 6300,
-          "retirement": 13684.83,
+          "retirement": 14263.56,
           "disability": 13684.83,
           "survivors": 13684.83,
           "taxMax": 76200,
@@ -2057,200 +2057,200 @@
         },
         {
           "year": 2001,
-          "earnings": 53000,
-          "retirement": 112443.87,
-          "disability": 112443.87,
-          "survivors": 112443.87,
+          "earnings": 52800,
+          "retirement": 116756.78,
+          "disability": 112019.56,
+          "survivors": 112019.56,
           "taxMax": 80400,
           "cola": 2.6,
           "awi": 32921.92
         },
         {
           "year": 2002,
-          "earnings": 54600,
-          "retirement": 114688.21,
-          "disability": 114688.21,
-          "survivors": 114688.21,
+          "earnings": 54400,
+          "retirement": 119100.42,
+          "disability": 114268.11,
+          "survivors": 114268.11,
           "taxMax": 84900,
           "cola": 1.4,
           "awi": 33252.09
         },
         {
           "year": 2003,
-          "earnings": 57100,
-          "retirement": 117077.5,
-          "disability": 117077.5,
-          "survivors": 117077.5,
+          "earnings": 56800,
+          "retirement": 121387.49,
+          "disability": 116462.38,
+          "survivors": 116462.38,
           "taxMax": 87000,
           "cola": 2.1,
           "awi": 34064.95
         },
         {
           "year": 2004,
-          "earnings": 60900,
-          "retirement": 119322,
-          "disability": 119322,
-          "survivors": 119322,
+          "earnings": 60600,
+          "retirement": 123755.38,
+          "disability": 118734.2,
+          "survivors": 118734.2,
           "taxMax": 87900,
           "cola": 2.7,
           "awi": 35648.55
         },
         {
           "year": 2005,
-          "earnings": 64400,
-          "retirement": 121725.61,
-          "disability": 121725.61,
-          "survivors": 121725.61,
+          "earnings": 64100,
+          "retirement": 126282.27,
+          "disability": 121158.56,
+          "survivors": 121158.56,
           "taxMax": 90000,
           "cola": 4.1,
           "awi": 36952.94
         },
         {
           "year": 2006,
-          "earnings": 68700,
-          "retirement": 124147.07,
-          "disability": 124147.07,
-          "survivors": 124147.07,
+          "earnings": 68400,
+          "retirement": 128832.11,
+          "disability": 123604.94,
+          "survivors": 123604.94,
           "taxMax": 94200,
           "cola": 3.3,
           "awi": 38651.41
         },
         {
           "year": 2007,
-          "earnings": 73300,
-          "retirement": 126709.39,
-          "disability": 126709.39,
-          "survivors": 126709.39,
+          "earnings": 72900,
+          "retirement": 131347.14,
+          "disability": 126017.93,
+          "survivors": 126017.93,
           "taxMax": 97500,
           "cola": 2.3,
           "awi": 40405.48
         },
         {
           "year": 2008,
-          "earnings": 76500,
-          "retirement": 129267.36,
-          "disability": 129267.36,
-          "survivors": 129267.36,
+          "earnings": 76100,
+          "retirement": 134029.49,
+          "disability": 128591.46,
+          "survivors": 128591.46,
           "taxMax": 102000,
           "cola": 5.8,
           "awi": 41334.97
         },
         {
           "year": 2009,
-          "earnings": 76800,
-          "retirement": 131761.35,
-          "disability": 131761.35,
-          "survivors": 131761.35,
+          "earnings": 76500,
+          "retirement": 136796.98,
+          "disability": 131246.65,
+          "survivors": 131246.65,
           "taxMax": 106800,
           "cola": 0,
           "awi": 40711.61
         },
         {
           "year": 2010,
-          "earnings": 80200,
-          "retirement": 134417.57,
-          "disability": 134417.57,
-          "survivors": 134417.57,
+          "earnings": 79800,
+          "retirement": 139403.23,
+          "disability": 133747.16,
+          "survivors": 133747.16,
           "taxMax": 106800,
           "cola": 0,
           "awi": 41673.83
         },
         {
           "year": 2011,
-          "earnings": 84400,
-          "retirement": 137159.24,
-          "disability": 137159.24,
-          "survivors": 137159.24,
+          "earnings": 84000,
+          "retirement": 142282.07,
+          "disability": 136509.19,
+          "survivors": 136509.19,
           "taxMax": 106800,
           "cola": 3.6,
           "awi": 42979.61
         },
         {
           "year": 2012,
-          "earnings": 88800,
-          "retirement": 139940.02,
-          "disability": 139940.02,
-          "survivors": 139940.02,
+          "earnings": 88300,
+          "retirement": 145036.71,
+          "disability": 139152.07,
+          "survivors": 139152.07,
           "taxMax": 110100,
           "cola": 1.7,
           "awi": 44321.67
         },
         {
           "year": 2013,
-          "earnings": 91700,
-          "retirement": 142686.41,
-          "disability": 142686.41,
-          "survivors": 142686.41,
+          "earnings": 91200,
+          "retirement": 147909.61,
+          "disability": 141908.4,
+          "survivors": 141908.4,
           "taxMax": 113700,
           "cola": 1.5,
           "awi": 44888.16
         },
         {
           "year": 2014,
-          "earnings": 96900,
-          "retirement": 145609.11,
-          "disability": 145609.11,
-          "survivors": 145609.11,
+          "earnings": 96400,
+          "retirement": 150983.7,
+          "disability": 144857.77,
+          "survivors": 144857.77,
           "taxMax": 117000,
           "cola": 1.7,
           "awi": 46481.52
         },
         {
           "year": 2015,
-          "earnings": 102200,
-          "retirement": 148410.04,
-          "disability": 148410.04,
-          "survivors": 148410.04,
+          "earnings": 101700,
+          "retirement": 153929.41,
+          "disability": 147683.96,
+          "survivors": 147683.96,
           "taxMax": 118500,
           "cola": 0,
           "awi": 48098.63
         },
         {
           "year": 2016,
-          "earnings": 105500,
-          "retirement": 151490.28,
-          "disability": 151490.28,
-          "survivors": 151490.28,
+          "earnings": 104900,
+          "retirement": 156998.71,
+          "disability": 150628.73,
+          "survivors": 150628.73,
           "taxMax": 118500,
           "cola": 0.3,
           "awi": 48642.15
         },
         {
           "year": 2017,
-          "earnings": 111300,
-          "retirement": 154483.93,
-          "disability": 154483.93,
-          "survivors": 154483.93,
+          "earnings": 110700,
+          "retirement": 160148.92,
+          "disability": 153651.13,
+          "survivors": 153651.13,
           "taxMax": 127200,
           "cola": 2,
           "awi": 50321.89
         },
         {
           "year": 2018,
-          "earnings": 117600,
-          "retirement": 157519.05,
-          "disability": 157519.05,
-          "survivors": 157519.05,
+          "earnings": 117000,
+          "retirement": 163342.75,
+          "disability": 156715.38,
+          "survivors": 156715.38,
           "taxMax": 128400,
           "cola": 2.8,
           "awi": 52145.8
         },
         {
           "year": 2019,
-          "earnings": 124500,
-          "retirement": 160737.52,
-          "disability": 160737.52,
-          "survivors": 160737.52,
+          "earnings": 123800,
+          "retirement": 166593.02,
+          "disability": 159833.77,
+          "survivors": 159833.77,
           "taxMax": 132900,
           "cola": 1.6,
           "awi": 54099.99
         },
         {
           "year": 2020,
-          "earnings": 130600,
-          "retirement": 163979.72,
-          "disability": 163979.72,
-          "survivors": 163979.72,
+          "earnings": 129900,
+          "retirement": 169998.22,
+          "disability": 163100.81,
+          "survivors": 163100.81,
           "taxMax": 137700,
           "cola": 1.3,
           "awi": 55628.6
@@ -2258,7 +2258,7 @@
         {
           "year": 2021,
           "earnings": 142800,
-          "retirement": 164656.68,
+          "retirement": 171619.89,
           "disability": 164656.68,
           "survivors": 164656.68,
           "taxMax": 142800,
@@ -2268,7 +2268,7 @@
         {
           "year": 2022,
           "earnings": 147000,
-          "retirement": 160944.04,
+          "retirement": 167750.24,
           "disability": 160944.04,
           "survivors": 160944.04,
           "taxMax": 147000,
@@ -2278,7 +2278,7 @@
         {
           "year": 2023,
           "earnings": 160200,
-          "retirement": 167954.34,
+          "retirement": 175057.01,
           "disability": 167954.34,
           "survivors": 167954.34,
           "taxMax": 160200,
@@ -2288,7 +2288,7 @@
         {
           "year": 2024,
           "earnings": 168600,
-          "retirement": 168600,
+          "retirement": 175729.97,
           "disability": 168600,
           "survivors": 168600,
           "taxMax": 168600,
@@ -2303,17 +2303,17 @@
           "survivors": 176100,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
           "earnings": 184500,
           "retirement": 184500,
           "disability": 0,
-          "survivors": 0,
+          "survivors": 183333.33,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         },
         {
           "year": 2027,
@@ -2323,7 +2323,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 78726.01
+          "awi": 79129.58
         },
         {
           "year": 2028,
@@ -2333,7 +2333,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 81961.66
+          "awi": 82415.08
         },
         {
           "year": 2029,
@@ -2343,7 +2343,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 85192.51
+          "awi": 85963.25
         },
         {
           "year": 2030,
@@ -2353,7 +2353,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 88504.52
+          "awi": 89852.84
         },
         {
           "year": 2031,
@@ -2363,7 +2363,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 91972.1
+          "awi": 93915.43
         },
         {
           "year": 2032,
@@ -2373,7 +2373,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 95603.03
+          "awi": 98033.44
         },
         {
           "year": 2033,
@@ -2383,7 +2383,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 99388.98
+          "awi": 102173.69
         },
         {
           "year": 2034,
@@ -2393,7 +2393,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 103223.01
+          "awi": 106176.27
         },
         {
           "year": 2035,
@@ -2403,7 +2403,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 107067.91
+          "awi": 110238.81
         },
         {
           "year": 2036,
@@ -2413,7 +2413,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 110976.98
+          "awi": 114329.99
         },
         {
           "year": 2037,
@@ -2423,7 +2423,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 115038.1
+          "awi": 118504.33
         },
         {
           "year": 2038,
@@ -2433,7 +2433,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 119254.98
+          "awi": 122836.63
         },
         {
           "year": 2039,
@@ -2443,7 +2443,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 123644.02
+          "awi": 127339.91
         },
         {
           "year": 2040,
@@ -2453,7 +2453,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 128166.22
+          "awi": 131981.69
         },
         {
           "year": 2041,
@@ -2463,7 +2463,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 132822.3
+          "awi": 136781.67
         },
         {
           "year": 2042,
@@ -2473,7 +2473,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 137636.24
+          "awi": 141748.66
         },
         {
           "year": 2043,
@@ -2483,7 +2483,7 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 142597.93
+          "awi": 146877.47
         },
         {
           "year": 2044,
@@ -2493,11 +2493,11 @@
           "survivors": 0,
           "taxMax": 184500,
           "cola": 2.4,
-          "awi": 147699.4
+          "awi": 152175.94
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   },
   {
     "testInput": {
@@ -3114,7 +3114,7 @@
           "survivors": 0,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
@@ -3123,18 +3123,18 @@
           "disability": 0,
           "survivors": 0,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   },
   {
     "testInput": {
       "testName": "1941 birth",
       "birthDate": "6/15/1941",
-      "retirementDate": "06/15/2026",
+      "retirementDate": "06/15/2027",
       "earnings": 100000,
       "lastYear": 2005,
       "currentlyRetired": true
@@ -4007,7 +4007,7 @@
           "survivors": 0,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
@@ -4016,18 +4016,18 @@
           "disability": 0,
           "survivors": 0,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   },
   {
     "testInput": {
       "testName": "1940 birth",
       "birthDate": "6/15/1940",
-      "retirementDate": "06/15/2026",
+      "retirementDate": "06/15/2027",
       "earnings": 100000,
       "lastYear": 2005,
       "currentlyRetired": true
@@ -4914,7 +4914,7 @@
           "survivors": 0,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
@@ -4923,18 +4923,18 @@
           "disability": 0,
           "survivors": 0,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   },
   {
     "testInput": {
       "testName": "1939 birth",
       "birthDate": "6/15/1939",
-      "retirementDate": "06/15/2026",
+      "retirementDate": "06/15/2027",
       "earnings": 100000,
       "lastYear": 2005,
       "currentlyRetired": true
@@ -5835,7 +5835,7 @@
           "survivors": 0,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
@@ -5844,18 +5844,18 @@
           "disability": 0,
           "survivors": 0,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   },
   {
     "testInput": {
       "testName": "1938 birth",
       "birthDate": "6/15/1938",
-      "retirementDate": "06/15/2026",
+      "retirementDate": "06/15/2027",
       "earnings": 100000,
       "lastYear": 2005,
       "currentlyRetired": true
@@ -6770,7 +6770,7 @@
           "survivors": 0,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
@@ -6779,18 +6779,18 @@
           "disability": 0,
           "survivors": 0,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   },
   {
     "testInput": {
       "testName": "1937 birth",
       "birthDate": "6/15/1937",
-      "retirementDate": "06/15/2026",
+      "retirementDate": "06/15/2027",
       "earnings": 100000,
       "lastYear": 2005,
       "currentlyRetired": true
@@ -7719,7 +7719,7 @@
           "survivors": 0,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
@@ -7728,18 +7728,18 @@
           "disability": 0,
           "survivors": 0,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   },
   {
     "testInput": {
       "testName": "1936 birth",
       "birthDate": "6/15/1936",
-      "retirementDate": "06/15/2026",
+      "retirementDate": "06/15/2027",
       "earnings": 100000,
       "lastYear": 2005,
       "currentlyRetired": true
@@ -8682,7 +8682,7 @@
           "survivors": 0,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
@@ -8691,18 +8691,18 @@
           "disability": 0,
           "survivors": 0,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   },
   {
     "testInput": {
       "testName": "1935 birth",
       "birthDate": "6/15/1935",
-      "retirementDate": "06/15/2026",
+      "retirementDate": "06/15/2027",
       "earnings": 100000,
       "lastYear": 2005,
       "currentlyRetired": true
@@ -9659,7 +9659,7 @@
           "survivors": 0,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
@@ -9668,18 +9668,18 @@
           "disability": 0,
           "survivors": 0,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   },
   {
     "testInput": {
       "testName": "1934 birth",
       "birthDate": "6/15/1934",
-      "retirementDate": "06/15/2026",
+      "retirementDate": "06/15/2027",
       "earnings": 100000,
       "lastYear": 2005,
       "currentlyRetired": true
@@ -10650,7 +10650,7 @@
           "survivors": 0,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
@@ -10659,18 +10659,18 @@
           "disability": 0,
           "survivors": 0,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   },
   {
     "testInput": {
       "testName": "1933 birth",
       "birthDate": "6/15/1933",
-      "retirementDate": "06/15/2026",
+      "retirementDate": "06/15/2027",
       "earnings": 100000,
       "lastYear": 2005,
       "currentlyRetired": true
@@ -11655,7 +11655,7 @@
           "survivors": 0,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
@@ -11664,12 +11664,12 @@
           "disability": 0,
           "survivors": 0,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   },
   {
     "testInput": {
@@ -11681,13 +11681,13 @@
       "currentlyRetired": false
     },
     "testResults": {
-      "totalResult": "1,766.00",
+      "totalResult": "1,761.00",
       "survivorBenefits": {
-        "disability": "$1,731.00",
-        "survivingChild": "$1,298.00",
-        "careGivingSpouse": "$1,298.00",
-        "normalRetirementSpouse": "$1,731.00",
-        "familyMaximum": "$2,824.30"
+        "disability": "$1,726.00",
+        "survivingChild": "$1,317.00",
+        "careGivingSpouse": "$1,317.00",
+        "normalRetirementSpouse": "$1,756.00",
+        "familyMaximum": "$2,892.50"
       },
       "earningsHistory": [
         {
@@ -11712,11 +11712,11 @@
         },
         {
           "year": 1983,
-          "earnings": 5200
+          "earnings": 5100
         },
         {
           "year": 1984,
-          "earnings": 5600
+          "earnings": 5500
         },
         {
           "year": 1985,
@@ -11736,11 +11736,11 @@
         },
         {
           "year": 1989,
-          "earnings": 7700
+          "earnings": 7600
         },
         {
           "year": 1990,
-          "earnings": 8200
+          "earnings": 8100
         },
         {
           "year": 1991,
@@ -11748,7 +11748,7 @@
         },
         {
           "year": 1992,
-          "earnings": 9300
+          "earnings": 9200
         },
         {
           "year": 1993,
@@ -11756,11 +11756,11 @@
         },
         {
           "year": 1994,
-          "earnings": 10000
+          "earnings": 9900
         },
         {
           "year": 1995,
-          "earnings": 10600
+          "earnings": 10500
         },
         {
           "year": 1996,
@@ -11776,7 +11776,7 @@
         },
         {
           "year": 1999,
-          "earnings": 14200
+          "earnings": 14100
         },
         {
           "year": 2000,
@@ -11784,103 +11784,103 @@
         },
         {
           "year": 2001,
-          "earnings": 15900
+          "earnings": 15800
         },
         {
           "year": 2002,
-          "earnings": 16400
+          "earnings": 16300
         },
         {
           "year": 2003,
-          "earnings": 17100
+          "earnings": 17000
         },
         {
           "year": 2004,
-          "earnings": 18300
+          "earnings": 18200
         },
         {
           "year": 2005,
-          "earnings": 19300
+          "earnings": 19200
         },
         {
           "year": 2006,
-          "earnings": 20600
+          "earnings": 20500
         },
         {
           "year": 2007,
-          "earnings": 22000
+          "earnings": 21900
         },
         {
           "year": 2008,
-          "earnings": 22900
+          "earnings": 22800
         },
         {
           "year": 2009,
-          "earnings": 23100
+          "earnings": 22900
         },
         {
           "year": 2010,
-          "earnings": 24100
+          "earnings": 23900
         },
         {
           "year": 2011,
-          "earnings": 25300
+          "earnings": 25200
         },
         {
           "year": 2012,
-          "earnings": 26600
+          "earnings": 26500
         },
         {
           "year": 2013,
-          "earnings": 27500
+          "earnings": 27400
         },
         {
           "year": 2014,
-          "earnings": 29100
+          "earnings": 28900
         },
         {
           "year": 2015,
-          "earnings": 30700
+          "earnings": 30500
         },
         {
           "year": 2016,
-          "earnings": 31600
+          "earnings": 31500
         },
         {
           "year": 2017,
-          "earnings": 33400
+          "earnings": 33200
         },
         {
           "year": 2018,
-          "earnings": 35300
+          "earnings": 35100
         },
         {
           "year": 2019,
-          "earnings": 37300
+          "earnings": 37200
         },
         {
           "year": 2020,
-          "earnings": 39200
+          "earnings": 39000
         },
         {
           "year": 2021,
-          "earnings": 43500
+          "earnings": 43300
         },
         {
           "year": 2022,
-          "earnings": 46700
+          "earnings": 46500
         },
         {
           "year": 2023,
-          "earnings": 49800
+          "earnings": 49500
         },
         {
           "year": 2024,
-          "earnings": 53200
+          "earnings": 53000
         },
         {
           "year": 2025,
-          "earnings": 56500
+          "earnings": 56300
         },
         {
           "year": 2026,
@@ -11940,20 +11940,20 @@
         },
         {
           "year": 1983,
-          "earnings": 5200,
-          "retirement": 18981.83,
-          "disability": 18981.83,
-          "survivors": 18981.83,
+          "earnings": 5100,
+          "retirement": 18616.8,
+          "disability": 18616.8,
+          "survivors": 18616.8,
           "taxMax": 35700,
           "cola": 3.5,
           "awi": 15239.24
         },
         {
           "year": 1984,
-          "earnings": 5600,
-          "retirement": 19307.02,
-          "disability": 19307.02,
-          "survivors": 19307.02,
+          "earnings": 5500,
+          "retirement": 18962.25,
+          "disability": 18962.25,
+          "survivors": 18962.25,
           "taxMax": 37800,
           "cola": 3.5,
           "awi": 16135.07
@@ -12000,20 +12000,20 @@
         },
         {
           "year": 1989,
-          "earnings": 7700,
-          "retirement": 21310.94,
-          "disability": 21310.94,
-          "survivors": 21310.94,
+          "earnings": 7600,
+          "retirement": 21034.17,
+          "disability": 21034.17,
+          "survivors": 21034.17,
           "taxMax": 48000,
           "cola": 4.7,
           "awi": 20099.55
         },
         {
           "year": 1990,
-          "earnings": 8200,
-          "retirement": 21692.74,
-          "disability": 21692.74,
-          "survivors": 21692.74,
+          "earnings": 8100,
+          "retirement": 21428.2,
+          "disability": 21428.2,
+          "survivors": 21428.2,
           "taxMax": 51300,
           "cola": 5.4,
           "awi": 21027.98
@@ -12030,10 +12030,10 @@
         },
         {
           "year": 1992,
-          "earnings": 9300,
-          "retirement": 22556.64,
-          "disability": 22556.64,
-          "survivors": 22556.64,
+          "earnings": 9200,
+          "retirement": 22314.09,
+          "disability": 22314.09,
+          "survivors": 22314.09,
           "taxMax": 55500,
           "cola": 3,
           "awi": 22935.42
@@ -12050,20 +12050,20 @@
         },
         {
           "year": 1994,
-          "earnings": 10000,
-          "retirement": 23419.09,
-          "disability": 23419.09,
-          "survivors": 23419.09,
+          "earnings": 9900,
+          "retirement": 23184.9,
+          "disability": 23184.9,
+          "survivors": 23184.9,
           "taxMax": 60600,
           "cola": 2.8,
           "awi": 23753.53
         },
         {
           "year": 1995,
-          "earnings": 10600,
-          "retirement": 23867.53,
-          "disability": 23867.53,
-          "survivors": 23867.53,
+          "earnings": 10500,
+          "retirement": 23642.37,
+          "disability": 23642.37,
+          "survivors": 23642.37,
           "taxMax": 61200,
           "cola": 2.6,
           "awi": 24705.66
@@ -12100,10 +12100,10 @@
         },
         {
           "year": 1999,
-          "earnings": 14200,
-          "retirement": 25924.85,
-          "disability": 25924.85,
-          "survivors": 25924.85,
+          "earnings": 14100,
+          "retirement": 25742.28,
+          "disability": 25742.28,
+          "survivors": 25742.28,
           "taxMax": 72600,
           "cola": 2.5,
           "awi": 30469.84
@@ -12120,267 +12120,267 @@
         },
         {
           "year": 2001,
-          "earnings": 15900,
-          "retirement": 26866.44,
-          "disability": 26866.44,
-          "survivors": 26866.44,
+          "earnings": 15800,
+          "retirement": 26697.47,
+          "disability": 26697.47,
+          "survivors": 26697.47,
           "taxMax": 80400,
           "cola": 2.6,
           "awi": 32921.92
         },
         {
           "year": 2002,
-          "earnings": 16400,
-          "retirement": 27436.14,
-          "disability": 27436.14,
-          "survivors": 27436.14,
+          "earnings": 16300,
+          "retirement": 27268.85,
+          "disability": 27268.85,
+          "survivors": 27268.85,
           "taxMax": 84900,
           "cola": 1.4,
           "awi": 33252.09
         },
         {
           "year": 2003,
-          "earnings": 17100,
-          "retirement": 27924.57,
-          "disability": 27924.57,
-          "survivors": 27924.57,
+          "earnings": 17000,
+          "retirement": 27761.27,
+          "disability": 27761.27,
+          "survivors": 27761.27,
           "taxMax": 87000,
           "cola": 2.1,
           "awi": 34064.95
         },
         {
           "year": 2004,
-          "earnings": 18300,
-          "retirement": 28556.66,
-          "disability": 28556.66,
-          "survivors": 28556.66,
+          "earnings": 18200,
+          "retirement": 28400.61,
+          "disability": 28400.61,
+          "survivors": 28400.61,
           "taxMax": 87900,
           "cola": 2.7,
           "awi": 35648.55
         },
         {
           "year": 2005,
-          "earnings": 19300,
-          "retirement": 29054.03,
-          "disability": 29054.03,
-          "survivors": 29054.03,
+          "earnings": 19200,
+          "retirement": 28903.5,
+          "disability": 28903.5,
+          "survivors": 28903.5,
           "taxMax": 90000,
           "cola": 4.1,
           "awi": 36952.94
         },
         {
           "year": 2006,
-          "earnings": 20600,
-          "retirement": 29648.31,
-          "disability": 29648.31,
-          "survivors": 29648.31,
+          "earnings": 20500,
+          "retirement": 29504.39,
+          "disability": 29504.39,
+          "survivors": 29504.39,
           "taxMax": 94200,
           "cola": 3.3,
           "awi": 38651.41
         },
         {
           "year": 2007,
-          "earnings": 22000,
-          "retirement": 30288.69,
-          "disability": 30288.69,
-          "survivors": 30288.69,
+          "earnings": 21900,
+          "retirement": 30151.02,
+          "disability": 30151.02,
+          "survivors": 30151.02,
           "taxMax": 97500,
           "cola": 2.3,
           "awi": 40405.48
         },
         {
           "year": 2008,
-          "earnings": 22900,
-          "retirement": 30818.82,
-          "disability": 30818.82,
-          "survivors": 30818.82,
+          "earnings": 22800,
+          "retirement": 30684.24,
+          "disability": 30684.24,
+          "survivors": 30684.24,
           "taxMax": 102000,
           "cola": 5.8,
           "awi": 41334.97
         },
         {
           "year": 2009,
-          "earnings": 23100,
-          "retirement": 31563.99,
-          "disability": 31563.99,
-          "survivors": 31563.99,
+          "earnings": 22900,
+          "retirement": 31290.7,
+          "disability": 31290.7,
+          "survivors": 31290.7,
           "taxMax": 106800,
           "cola": 0,
           "awi": 40711.61
         },
         {
           "year": 2010,
-          "earnings": 24100,
-          "retirement": 32170.05,
-          "disability": 32170.05,
-          "survivors": 32170.05,
+          "earnings": 23900,
+          "retirement": 31903.08,
+          "disability": 31903.08,
+          "survivors": 31903.08,
           "taxMax": 106800,
           "cola": 0,
           "awi": 41673.83
         },
         {
           "year": 2011,
-          "earnings": 25300,
-          "retirement": 32745.84,
-          "disability": 32745.84,
-          "survivors": 32745.84,
+          "earnings": 25200,
+          "retirement": 32616.41,
+          "disability": 32616.41,
+          "survivors": 32616.41,
           "taxMax": 106800,
           "cola": 3.6,
           "awi": 42979.61
         },
         {
           "year": 2012,
-          "earnings": 26600,
-          "retirement": 33385.94,
-          "disability": 33385.94,
-          "survivors": 33385.94,
+          "earnings": 26500,
+          "retirement": 33260.43,
+          "disability": 33260.43,
+          "survivors": 33260.43,
           "taxMax": 110100,
           "cola": 1.7,
           "awi": 44321.67
         },
         {
           "year": 2013,
-          "earnings": 27500,
-          "retirement": 34079.96,
-          "disability": 34079.96,
-          "survivors": 34079.96,
+          "earnings": 27400,
+          "retirement": 33956.03,
+          "disability": 33956.03,
+          "survivors": 33956.03,
           "taxMax": 113700,
           "cola": 1.5,
           "awi": 44888.16
         },
         {
           "year": 2014,
-          "earnings": 29100,
-          "retirement": 34826.58,
-          "disability": 34826.58,
-          "survivors": 34826.58,
+          "earnings": 28900,
+          "retirement": 34587.22,
+          "disability": 34587.22,
+          "survivors": 34587.22,
           "taxMax": 117000,
           "cola": 1.7,
           "awi": 46481.52
         },
         {
           "year": 2015,
-          "earnings": 30700,
-          "retirement": 35506.17,
-          "disability": 35506.17,
-          "survivors": 35506.17,
+          "earnings": 30500,
+          "retirement": 35274.86,
+          "disability": 35274.86,
+          "survivors": 35274.86,
           "taxMax": 118500,
           "cola": 0,
           "awi": 48098.63
         },
         {
           "year": 2016,
-          "earnings": 31600,
-          "retirement": 36138.69,
-          "disability": 36138.69,
-          "survivors": 36138.69,
+          "earnings": 31500,
+          "retirement": 36024.33,
+          "disability": 36024.33,
+          "survivors": 36024.33,
           "taxMax": 118500,
           "cola": 0.3,
           "awi": 48642.15
         },
         {
           "year": 2017,
-          "earnings": 33400,
-          "retirement": 36922.21,
-          "disability": 36922.21,
-          "survivors": 36922.21,
+          "earnings": 33200,
+          "retirement": 36701.12,
+          "disability": 36701.12,
+          "survivors": 36701.12,
           "taxMax": 127200,
           "cola": 2,
           "awi": 50321.89
         },
         {
           "year": 2018,
-          "earnings": 35300,
-          "retirement": 37657.67,
-          "disability": 37657.67,
-          "survivors": 37657.67,
+          "earnings": 35100,
+          "retirement": 37444.32,
+          "disability": 37444.32,
+          "survivors": 37444.32,
           "taxMax": 128400,
           "cola": 2.8,
           "awi": 52145.8
         },
         {
           "year": 2019,
-          "earnings": 37300,
-          "retirement": 38353.92,
-          "disability": 38353.92,
-          "survivors": 38353.92,
+          "earnings": 37200,
+          "retirement": 38251.1,
+          "disability": 38251.1,
+          "survivors": 38251.1,
           "taxMax": 132900,
           "cola": 1.6,
           "awi": 54099.99
         },
         {
           "year": 2020,
-          "earnings": 39200,
-          "retirement": 39200,
-          "disability": 39200,
-          "survivors": 39200,
+          "earnings": 39000,
+          "retirement": 39000,
+          "disability": 39000,
+          "survivors": 39000,
           "taxMax": 137700,
           "cola": 1.3,
           "awi": 55628.6
         },
         {
           "year": 2021,
-          "earnings": 43500,
-          "retirement": 43500,
-          "disability": 43500,
-          "survivors": 43500,
+          "earnings": 43300,
+          "retirement": 43300,
+          "disability": 43300,
+          "survivors": 43300,
           "taxMax": 142800,
           "cola": 5.9,
           "awi": 60575.07
         },
         {
           "year": 2022,
-          "earnings": 46700,
-          "retirement": 46700,
-          "disability": 46700,
-          "survivors": 46700,
+          "earnings": 46500,
+          "retirement": 46500,
+          "disability": 46500,
+          "survivors": 46500,
           "taxMax": 147000,
           "cola": 8.7,
           "awi": 63795.13
         },
         {
           "year": 2023,
-          "earnings": 49800,
-          "retirement": 49800,
-          "disability": 49800,
-          "survivors": 49800,
+          "earnings": 49500,
+          "retirement": 49500,
+          "disability": 49500,
+          "survivors": 49500,
           "taxMax": 160200,
           "cola": 3.2,
           "awi": 66621.8
         },
         {
           "year": 2024,
-          "earnings": 53200,
-          "retirement": 53200,
-          "disability": 53200,
-          "survivors": 53200,
+          "earnings": 53000,
+          "retirement": 53000,
+          "disability": 53000,
+          "survivors": 53000,
           "taxMax": 168600,
           "cola": 2.5,
           "awi": 69846.57
         },
         {
           "year": 2025,
-          "earnings": 56500,
-          "retirement": 56500,
-          "disability": 56500,
-          "survivors": 56500,
+          "earnings": 56300,
+          "retirement": 56300,
+          "disability": 56300,
+          "survivors": 56300,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
           "earnings": 60000,
           "retirement": 60000,
           "disability": 0,
-          "survivors": 0,
+          "survivors": 55000,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   },
   {
     "testInput": {
@@ -13123,7 +13123,7 @@
           "survivors": 0,
           "taxMax": 176100,
           "cola": 2.8,
-          "awi": 72644.64
+          "awi": 72800.33
         },
         {
           "year": 2026,
@@ -13132,11 +13132,11 @@
           "disability": 0,
           "survivors": 0,
           "taxMax": 184500,
-          "cola": 2.5,
-          "awi": 75670.13
+          "cola": 3.6,
+          "awi": 76056.64
         }
       ]
     },
-    "scrapedDate": "2026-01-02"
+    "scrapedDate": "2026-12-08"
   }
 ]

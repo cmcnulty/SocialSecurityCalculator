@@ -1,5 +1,5 @@
-import { BenefitCalculationResult, RetirementDates, WageIndex, Earnings } from './model';
-import { wageIndex } from './wage-index';
+import { BenefitCalculationResult, RetirementDates, WageIndex, Earnings } from './model.js';
+import { wageIndex } from './wage-index.js';
 import {
   EARLY_RETIREMENT_AGE,
   WAGE_INDEX_CUTOFF,
@@ -16,7 +16,7 @@ import {
   CHILD_SURVIVOR_BENEFIT_PERCENTAGE,
   FAM_MAX_BASES,
   DISABILITY_LAST_EARNINGS_YEARS_THRESHOLD
-} from './constants';
+} from './constants.js';
 
 // Core calculation context that holds common data
 interface CalculationContext {
@@ -25,6 +25,11 @@ interface CalculationContext {
   earnings: Earnings;
   dates: RetirementDates;
   yearAge60: number;
+  // Earnings-indexing year for disability/survivor computations: eligibility is the earlier of
+  // the year the worker attains 62 and the year of the event (disability/death), and earnings
+  // are indexed to the AWI two years before eligibility. Bend points still come from yearAge60
+  // (capped at WAGE_INDEX_CUTOFF), matching the SSA Quick Calculator's "today's dollars" output.
+  eventIndexYear: number;
   yearStartCounting: number;
   dateStartCounting: Date;
   totalYears: number;
@@ -52,8 +57,8 @@ interface BenefitCalculation {
 export function calcRetirement(birthday: Date, retirementDate: Date, earnings: Earnings): Partial<BenefitCalculationResult> {
   const context = createCalculationContext(birthday, retirementDate, earnings);
 
-  const regularBenefit = calculateBenefitPipeline(earnings, context.yearAge60, getLookbackYears(context.totalYears));
-  const disabilityBenefit = calculateBenefitPipeline(earnings, context.yearAge60, getLookbackYearsDisability(context.totalYears));
+  const regularBenefit = calculateBenefitPipeline(earnings, context.yearAge60, context.yearAge60, getLookbackYears(context.totalYears));
+  const disabilityBenefit = calculateBenefitPipeline(earnings, context.eventIndexYear, context.yearAge60, getLookbackYearsDisability(context.totalYears));
 
   const monthlyBenefit = retirementDateAdjustedPayment(context.dates, regularBenefit.colaAdjustedPIA);
 
@@ -72,8 +77,8 @@ export function calcRetirement(birthday: Date, retirementDate: Date, earnings: E
 }
 
 // Reusable benefit calculation pipeline
-function calculateBenefitPipeline(earnings: Earnings, yearAge60: number, lookbackYears: number): BenefitCalculation {
-  const aime = calculateAIME(earnings, lookbackYears, yearAge60);
+function calculateBenefitPipeline(earnings: Earnings, earningsIndexYear: number, yearAge60: number, lookbackYears: number): BenefitCalculation {
+  const aime = calculateAIME(earnings, lookbackYears, earningsIndexYear);
   const pia = calculatePIA(aime, yearAge60);
   const colaAdjustedPIA = calculateCOLAAdjustments(pia, yearAge60 + 2);
 
@@ -83,7 +88,7 @@ function calculateBenefitPipeline(earnings: Earnings, yearAge60: number, lookbac
 // Survivor benefits calculation
 function calcSurvivor(birthday: Date, retirementDate: Date, earnings: Earnings) {
   const context = createCalculationContext(birthday, retirementDate, earnings);
-  const benefit = calculateBenefitPipeline(earnings, context.yearAge60, getLookbackYears(context.totalYears));
+  const benefit = calculateBenefitPipeline(earnings, context.eventIndexYear, context.yearAge60, getLookbackYears(context.totalYears));
   const survivorPIA = Math.floor(benefit.colaAdjustedPIA * CHILD_SURVIVOR_BENEFIT_PERCENTAGE);
   const effectiveYear = Math.min(context.yearAge60, WAGE_INDEX_CUTOFF);
   const wageIndexEntry = getWageIndexEntry(effectiveYear);
@@ -103,7 +108,10 @@ function calcSurvivor(birthday: Date, retirementDate: Date, earnings: Earnings) 
 function createCalculationContext(birthday: Date, retirementDate: Date, earnings: Earnings): CalculationContext {
   validateInputs(birthday, retirementDate, earnings);
   const dates = calculateRetirementDates(birthday, retirementDate);
-  const yearAge60 = birthday.getFullYear() + 60;
+  // SSA attains an age the day before the birthday (English common law), so a Jan 1
+  // birthday attains 60 in the prior calendar year.
+  const yearAge60 = dates.eclBirthDate.getFullYear() + 60;
+  const eventIndexYear = Math.min(yearAge60, retirementDate.getFullYear() - 2);
   const yearStartCounting = birthday.getFullYear() + ELAPSED_YEARS_START_AGE - 1;
   const dateStartCounting = new Date(birthday);
   dateStartCounting.setFullYear(yearStartCounting);
@@ -117,6 +125,7 @@ function createCalculationContext(birthday: Date, retirementDate: Date, earnings
     earnings,
     dates,
     yearAge60,
+    eventIndexYear,
     yearStartCounting,
     dateStartCounting,
     totalYears
@@ -272,8 +281,9 @@ function getLookbackYears(elapsedYears: number): number {
 
 function getLookbackYearsDisability(elapsedYears: number): number {
   const minComputationYears = 2;
-  const dropOutYears = Math.min(Math.floor(elapsedYears / DROP_OUT_YEARS_DIVISOR), MAX_DROP_OUT_YEARS);
-  const adjustedLookbackYears = elapsedYears - dropOutYears;
+  const wholeElapsedYears = Math.floor(elapsedYears);
+  const dropOutYears = Math.min(Math.floor(wholeElapsedYears / DROP_OUT_YEARS_DIVISOR), MAX_DROP_OUT_YEARS);
+  const adjustedLookbackYears = wholeElapsedYears - dropOutYears;
   return Math.max(minComputationYears, adjustedLookbackYears);
 }
 

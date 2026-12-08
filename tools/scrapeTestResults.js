@@ -131,6 +131,7 @@ export async function scrapeSSACalculator(input) {
     };
 
   } catch (error) {
+    await page.screenshot({ path: `error-${Date.now()}.png` });
     console.error('Error scraping SSA calculator:', error);
     throw error;
   } finally {
