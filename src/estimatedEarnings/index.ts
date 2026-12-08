@@ -4,22 +4,29 @@ import { getEnglishCommonLawDate } from '../index.js';
 const YOUTH_FACTOR = 8;
 const YOUTH_FACTOR_AGE = 21;
 const WORK_START_AGE = 18;
-const CURRENT_YEAR = new Date().getFullYear();
 
-export function getEstimatedEarnings(birthDate: Date, lastWage: number, lastYearWorked: number = CURRENT_YEAR, earningGrowthRate: number = 0) {
-    const birthDateMinusOneDay = getEnglishCommonLawDate(birthDate);
-    const age = CURRENT_YEAR - birthDateMinusOneDay.getFullYear();
-    if (age <= 22) {
-        // return zero
+/**
+ * Estimates a past earnings history from a single (current or last) wage, scaling backwards
+ * by the national average wage index the way the SSA Quick Calculator does.
+ * @param lastYearWorked Last year with earnings (defaults to the asOf year)
+ * @param asOf The date the estimate is made "as of" (defaults to now); its year is the current year
+ */
+export function getEstimatedEarnings(birthDate: Date, lastWage: number, lastYearWorked?: number, earningGrowthRate: number = 0, asOf: Date = new Date()) {
+    if (!(asOf instanceof Date) || isNaN(asOf.getTime())) {
+        throw new Error('asOf must be a valid Date');
     }
-    if (lastYearWorked > CURRENT_YEAR) {
+    const currentYear = asOf.getFullYear();
+    const lastYear = lastYearWorked ?? currentYear;
+    const birthDateMinusOneDay = getEnglishCommonLawDate(birthDate);
+    const age = currentYear - birthDateMinusOneDay.getFullYear();
+    if (lastYear > currentYear) {
         throw new Error('Last year worked cannot be in the future');
     }
-    const workStartYear = CURRENT_YEAR - age + WORK_START_AGE;
-    const yearTurned22 = CURRENT_YEAR - age + YOUTH_FACTOR_AGE;
+    const workStartYear = currentYear - age + WORK_START_AGE;
+    const yearTurned22 = currentYear - age + YOUTH_FACTOR_AGE;
 
     const wageResults: Earnings = [];
-    for (let i = lastYearWorked; i >= workStartYear; i--) {
+    for (let i = lastYear; i >= workStartYear; i--) {
         const year = i;
         const nextYear = (i + 1);
         // one-time age adjustment for youth
@@ -27,33 +34,31 @@ export function getEstimatedEarnings(birthDate: Date, lastWage: number, lastYear
 
         wageResults.push({
           year,
-          earnings: (i === lastYearWorked)
+          earnings: (i === lastYear)
               ? lastWage
-              : (wageResults.find((entry) => entry.year === nextYear)?.earnings as number) * getReductionFactor(i) / (1 + earningGrowthRate) / youthAdjustment
+              : (wageResults.find((entry) => entry.year === nextYear)?.earnings as number) * getReductionFactor(i, currentYear) / (1 + earningGrowthRate) / youthAdjustment
         })
     }
 
     // Cap wages at taxable maximum
-    wageResults.forEach(({year, earnings}) => {
-        const maxTaxable = wageIndex.find((entry) => entry.year === year)!.taxMax;
-        const currentEarnings = wageResults.find((entry) => entry.year === year)!.earnings;
-        const maxEarnings = Math.min(currentEarnings, maxTaxable);
-        wageResults.find((entry) => entry.year === year)!.earnings = maxEarnings;
+    wageResults.forEach((result) => {
+        result.earnings = Math.min(result.earnings, getWageIndexEntry(result.year).taxMax);
     });
 
     return wageResults;
 }
 
-function getReductionFactor(year: number): number {
-    const allIndexes = wageIndex;
-    const lastYear = year - 1;
-    const nextYear = year + 1;
-    if (year === CURRENT_YEAR && !allIndexes.find((entry) => entry.year === lastYear)) {
-        throw new Error(`Wage index for previous year (${lastYear}) is required`);
-    }
-    if (year === CURRENT_YEAR) {
+function getReductionFactor(year: number, currentYear: number): number {
+    if (year === currentYear) {
         return 1;
-    } else {
-        return ((allIndexes.find((entry) => entry.year === year)!.awi) / (allIndexes.find((entry) => entry.year === nextYear)!.awi));
     }
+    return getWageIndexEntry(year).awi / getWageIndexEntry(year + 1).awi;
+}
+
+function getWageIndexEntry(year: number) {
+    const entry = wageIndex.find((e) => e.year === year);
+    if (!entry) {
+        throw new Error(`No wage index data for ${year}; the wage index needs updating (see tools/updateWageIndex.js)`);
+    }
+    return entry;
 }

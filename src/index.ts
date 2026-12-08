@@ -37,10 +37,15 @@ interface CalculationContext {
 
 export type { BenefitCalculationResult, RetirementDates, WageIndex, Earnings };
 
-// Main entry point
-export function calc(birthday: Date, retirementDate: Date, earnings: Earnings): BenefitCalculationResult {
-  const retirementCalc = calcRetirement(birthday, retirementDate, earnings);
-  const survivorCalc = calcSurvivor(birthday, retirementDate, earnings);
+/**
+ * Main entry point.
+ * @param asOf The date the estimate is made "as of" (defaults to now). It determines which
+ *   cost-of-living adjustments have taken effect, so results are reproducible for a fixed asOf.
+ */
+export function calc(birthday: Date, retirementDate: Date, earnings: Earnings, asOf: Date = new Date()): BenefitCalculationResult {
+  validateAsOf(asOf);
+  const retirementCalc = calcRetirement(birthday, retirementDate, earnings, asOf);
+  const survivorCalc = calcSurvivor(birthday, retirementDate, earnings, asOf);
 
   retirementCalc.SurvivorBenefits = survivorCalc;
   return retirementCalc as BenefitCalculationResult;
@@ -54,11 +59,12 @@ interface BenefitCalculation {
 }
 
 // Core retirement calculation
-export function calcRetirement(birthday: Date, retirementDate: Date, earnings: Earnings): Partial<BenefitCalculationResult> {
+export function calcRetirement(birthday: Date, retirementDate: Date, earnings: Earnings, asOf: Date = new Date()): Partial<BenefitCalculationResult> {
+  validateAsOf(asOf);
   const context = createCalculationContext(birthday, retirementDate, earnings);
 
-  const regularBenefit = calculateBenefitPipeline(earnings, context.yearAge60, context.yearAge60, getLookbackYears(context.totalYears));
-  const disabilityBenefit = calculateBenefitPipeline(earnings, context.eventIndexYear, context.yearAge60, getLookbackYearsDisability(context.totalYears));
+  const regularBenefit = calculateBenefitPipeline(earnings, context.yearAge60, context.yearAge60, getLookbackYears(context.totalYears), asOf);
+  const disabilityBenefit = calculateBenefitPipeline(earnings, context.eventIndexYear, context.yearAge60, getLookbackYearsDisability(context.totalYears), asOf);
 
   const monthlyBenefit = retirementDateAdjustedPayment(context.dates, regularBenefit.colaAdjustedPIA);
 
@@ -77,24 +83,24 @@ export function calcRetirement(birthday: Date, retirementDate: Date, earnings: E
 }
 
 // Reusable benefit calculation pipeline
-function calculateBenefitPipeline(earnings: Earnings, earningsIndexYear: number, yearAge60: number, lookbackYears: number): BenefitCalculation {
+function calculateBenefitPipeline(earnings: Earnings, earningsIndexYear: number, yearAge60: number, lookbackYears: number, asOf: Date): BenefitCalculation {
   const aime = calculateAIME(earnings, lookbackYears, earningsIndexYear);
   const pia = calculatePIA(aime, yearAge60);
-  const colaAdjustedPIA = calculateCOLAAdjustments(pia, yearAge60 + 2);
+  const colaAdjustedPIA = calculateCOLAAdjustments(pia, yearAge60 + 2, asOf);
 
   return { aime, pia, colaAdjustedPIA };
 }
 
 // Survivor benefits calculation
-function calcSurvivor(birthday: Date, retirementDate: Date, earnings: Earnings) {
+function calcSurvivor(birthday: Date, retirementDate: Date, earnings: Earnings, asOf: Date) {
   const context = createCalculationContext(birthday, retirementDate, earnings);
-  const benefit = calculateBenefitPipeline(earnings, context.eventIndexYear, context.yearAge60, getLookbackYears(context.totalYears));
+  const benefit = calculateBenefitPipeline(earnings, context.eventIndexYear, context.yearAge60, getLookbackYears(context.totalYears), asOf);
   const survivorPIA = Math.floor(benefit.colaAdjustedPIA * CHILD_SURVIVOR_BENEFIT_PERCENTAGE);
   const effectiveYear = Math.min(context.yearAge60, WAGE_INDEX_CUTOFF);
   const wageIndexEntry = getWageIndexEntry(effectiveYear);
   const wageIndexLastYear = wageIndexEntry.awi;
   const familyMax = calculateFamilyMaximum(benefit.pia, getFamilyMaxBendPoints(wageIndexLastYear));
-  const colaAdjustedFamMax = calculateCOLAAdjustments(familyMax, context.yearAge60 + 2);
+  const colaAdjustedFamMax = calculateCOLAAdjustments(familyMax, context.yearAge60 + 2, asOf);
 
   return {
     survivingChild: survivorPIA,
@@ -198,9 +204,10 @@ function retirementDateAdjustedPayment(dates: RetirementDates, colaAdjustedPIA: 
   return Math.floor(adjustedBenefits);
 }
 
-// COLA adjustments
-function calculateCOLAAdjustments(PIA: number, startYear: number): number {
-  const currentYear = new Date().getFullYear();
+// COLA adjustments: the COLA for year Y (effective December Y, first paid in January Y+1)
+// applies only once asOf is in Y+1 or later.
+function calculateCOLAAdjustments(PIA: number, startYear: number, asOf: Date): number {
+  const currentYear = asOf.getFullYear();
   const colaRates = wageIndex
     .filter(wage => wage.year >= startYear && wage.year < currentYear)
     .map(wage => wage.cola);
@@ -405,6 +412,12 @@ function monthsDifference(date1: Date, date2: Date): number {
 
 function roundToFloorTenCents(amount: number): number {
   return Math.floor(amount * 10) / 10;
+}
+
+function validateAsOf(asOf: Date): void {
+  if (!(asOf instanceof Date) || isNaN(asOf.getTime())) {
+    throw new Error('asOf must be a valid Date');
+  }
 }
 
 function getWageIndexEntry(effectiveYear: number): WageIndex {

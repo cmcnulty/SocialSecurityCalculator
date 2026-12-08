@@ -1,0 +1,98 @@
+name: Update SSA wage index
+
+# SSA announces the COLA, the final average wage index, next year's tax max and bend points in
+# mid-October, and publishes them in the Federal Register in late October / early November.
+# This checks weekly through the end of the year and opens (or refreshes) a pull request once
+# the notice is out, until the update is merged.
+
+on:
+  schedule:
+    - cron: '0 14 * 10-12 1' # Mondays, October through December
+  workflow_dispatch:
+    inputs:
+      year:
+        description: 'Notice year, e.g. 2028 (defaults to next year from October on)'
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-wage-index
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      YEAR: ${{ inputs.year }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Check the Federal Register for a new notice
+        id: check
+        run: node tools/updateWageIndex.js --check ${YEAR:+--year "$YEAR"}
+
+      - name: Install Playwright Chromium
+        if: steps.check.outputs.needed == 'true'
+        run: npx playwright install --with-deps chromium
+
+      - name: Re-scrape SSA Quick Calculator test results
+        id: scrape
+        if: steps.check.outputs.needed == 'true'
+        continue-on-error: true
+        run: npm run test:scrape
+
+      - name: Update wage index from the notice
+        id: update
+        if: steps.check.outputs.needed == 'true'
+        run: node tools/updateWageIndex.js ${YEAR:+--year "$YEAR"}
+
+      - name: Build
+        if: steps.check.outputs.needed == 'true'
+        run: npm run build
+
+      - name: Test
+        id: test
+        if: steps.check.outputs.needed == 'true'
+        continue-on-error: true
+        run: npm test
+
+      - name: Open or update pull request
+        if: steps.check.outputs.needed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: automation/wage-index-${{ steps.check.outputs.year }}
+          add-paths: |
+            src/wage-index.ts
+            src/constants.ts
+            test/data/inputData.results.json
+          commit-message: Update SSA wage index for ${{ steps.check.outputs.year }}
+          title: Update SSA wage index for ${{ steps.check.outputs.year }}
+          body: |
+            Automated update from SSA's "Cost-of-Living Increase and Other Determinations for ${{ steps.check.outputs.year }}" notice in the Federal Register.
+
+            | Step | Result |
+            |---|---|
+            | Quick Calculator re-scrape | `${{ steps.scrape.outcome }}` |
+            | Projections refreshed from the scrape | `${{ steps.update.outputs.projections_current }}` |
+            | Tests | `${{ steps.test.outcome }}` |
+
+            Before merging:
+            - If tests failed, SSA may have changed how the Quick Calculator computes estimates; compare the failing cases with the scraped results.
+            - If the scrape failed (ssa.gov can block CI runners), run `npm run test:scrape && npm run update:wageIndex` locally and push to this branch.
+            - After merging, bump the version and publish.
+
+            See the workflow run for details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+      - name: Fail if the scrape or tests failed
+        if: steps.check.outputs.needed == 'true' && (steps.scrape.outcome == 'failure' || steps.test.outcome == 'failure')
+        run: |
+          echo "::error::Scrape: ${{ steps.scrape.outcome }}, tests: ${{ steps.test.outcome }}. The pull request was still opened for review."
+          exit 1

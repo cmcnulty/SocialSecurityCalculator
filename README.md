@@ -66,14 +66,19 @@ const result = calc(birthDate, delayedRetirement, earnings);
 
 ### Main Functions
 
-#### `calc(birthday: Date, retirementDate: Date, earnings: Earnings): BenefitCalculationResult`
+#### `calc(birthday: Date, retirementDate: Date, earnings: Earnings, asOf?: Date): BenefitCalculationResult`
 
-Calculates Social Security retirement benefits.
+Calculates Social Security retirement, disability and survivor benefits.
 
 **Parameters:**
 - `birthday`: Date of birth
-- `retirementDate`: Planned retirement date
+- `retirementDate`: Planned retirement date (also used as the disability/death date for the disability and survivor estimates)
 - `earnings`: Array of yearly earnings records
+- `asOf` (optional): The date the estimate is made "as of"; defaults to now. It determines which cost-of-living adjustments have taken effect (the COLA announced for year Y applies from January Y+1), so passing a fixed date makes results reproducible.
+
+#### `getEstimatedEarnings(birthDate: Date, lastWage: number, lastYearWorked?: number, earningGrowthRate?: number, asOf?: Date): Earnings`
+
+Estimates a past earnings history from a single current (or last) wage by scaling backwards with the national average wage index, as the SSA Quick Calculator does. Import it from `social-security-calculator/estimatedEarnings`. `lastYearWorked` defaults to the `asOf` year, and `asOf` defaults to now.
 
 **Returns:**
 - `BenefitCalculationResult` object containing:
@@ -126,9 +131,23 @@ interface BenefitCalculationResult {
 
 ## Important Notes
 
-- The calculator uses the most recent wage indexes as published by the SSA as of 2025
+- The calculator uses the most recent wage indexes as published by the SSA, currently the figures announced in October 2026 for 2027 (final 2025 average wage index, 3.6% COLA for December 2026, $192,300 taxable maximum for 2027)
 - It is designed and tested to exactly align with the [SSA Quick Calculator](https://www.ssa.gov/OACT/quickcalc/index.html)
 - It always uses current dollar value, and does not predict future inflation amounts
+
+## Annual data updates
+
+Each October, SSA announces the cost-of-living adjustment, the final average wage index for two years earlier, and the next year's taxable maximum and bend points. It then publishes them in the Federal Register notice *"Cost-of-Living Increase and Other Determinations for {year}"*. To update:
+
+```bash
+npm run test:scrape        # re-scrape SSA Quick Calculator results (needs: npx playwright install chromium)
+npm run update:wageIndex   # apply the Federal Register notice to src/wage-index.ts and WAGE_INDEX_CUTOFF
+npm test
+```
+
+`update:wageIndex` reads the notice through the public [Federal Register API](https://www.federalregister.gov/developers/documentation/api/v1). It checks the published bend points against the average wage index, and takes projected values for future years from the Quick Calculator scrape. Pass `--check` to only report whether an update is needed, or `--year 2028` to choose the notice.
+
+The `Update SSA wage index` GitHub workflow runs these steps weekly from October through December and opens a pull request once the notice is published. The data-freshness tests fail from December onward if next year's figures are missing. This matters because estimating earnings for a year with no wage index entry throws an error.
 
 ## Contributing
 

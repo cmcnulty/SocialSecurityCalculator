@@ -139,6 +139,11 @@ async function processBatchSSACalculations(csvFilePath, outputPath) {
     console.log(`Failed: ${results.filter(r => r.testResults.error).length}`);
     console.log(`Results saved to: ${outputPath}`);
 
+    // Signal partial failures to callers (e.g. CI) without discarding the successful results
+    if (results.some(r => r.testResults.error)) {
+      process.exitCode = 1;
+    }
+
   } catch (error) {
     console.error('Error processing batch calculations:', error);
     throw error;
