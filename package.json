@@ -1,6 +1,6 @@
 {
   "name": "social-security-calculator",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "description": "Calculate estimated Social Security benefits: retirement, disability and survivors, matching the SSA Quick Calculator",
   "keywords": [
     "social-security",
