@@ -30,8 +30,7 @@ interface CalculationContext {
     // are indexed to the AWI two years before eligibility. Bend points still come from yearAge60
     // (capped at WAGE_INDEX_CUTOFF), matching the SSA Quick Calculator's "today's dollars" output.
     eventIndexYear: number;
-    yearStartCounting: number;
-    dateStartCounting: Date;
+    /** Elapsed years: the years after the worker attains 21, up to the year before the event or attaining 62 */
     totalYears: number;
 }
 
@@ -71,17 +70,17 @@ export function calcRetirement(
     asOf: Date = new Date(),
 ): Partial<BenefitCalculationResult> {
     validateAsOf(asOf);
-    const context = createCalculationContext(birthday, retirementDate, earnings);
+    const context = createCalculationContext(birthday, retirementDate, earnings, asOf);
 
     const regularBenefit = calculateBenefitPipeline(
-        earnings,
+        context.earnings,
         context.yearAge60,
         context.yearAge60,
         getLookbackYears(context.totalYears),
         asOf,
     );
     const disabilityBenefit = calculateBenefitPipeline(
-        earnings,
+        context.earnings,
         context.eventIndexYear,
         context.yearAge60,
         getLookbackYearsDisability(context.totalYears),
@@ -94,7 +93,7 @@ export function calcRetirement(
     let disabilityPIAFloored = 0;
     if (
         context.retirementDate <= context.dates.fullRetirement &&
-        !isDisabilityDateBeyondFiveYearRule(retirementDate, earnings)
+        !isDisabilityDateBeyondFiveYearRule(retirementDate, context.earnings)
     ) {
         disabilityPIAFloored = Math.floor(disabilityBenefit.colaAdjustedPIA);
     }
@@ -124,9 +123,9 @@ function calculateBenefitPipeline(
 
 // Survivor benefits calculation
 function calcSurvivor(birthday: Date, retirementDate: Date, earnings: Earnings, asOf: Date) {
-    const context = createCalculationContext(birthday, retirementDate, earnings);
+    const context = createCalculationContext(birthday, retirementDate, earnings, asOf);
     const benefit = calculateBenefitPipeline(
-        earnings,
+        context.earnings,
         context.eventIndexYear,
         context.yearAge60,
         getLookbackYears(context.totalYears),
@@ -148,31 +147,49 @@ function calcSurvivor(birthday: Date, retirementDate: Date, earnings: Earnings, 
 }
 
 // Create shared calculation context to avoid duplication
-function createCalculationContext(birthday: Date, retirementDate: Date, earnings: Earnings): CalculationContext {
+function createCalculationContext(
+    birthday: Date,
+    retirementDate: Date,
+    earnings: Earnings,
+    asOf: Date,
+): CalculationContext {
     validateInputs(birthday, retirementDate, earnings);
     const dates = calculateRetirementDates(birthday, retirementDate);
     // SSA attains an age the day before the birthday (English common law), so a Jan 1
     // birthday attains 60 in the prior calendar year.
     const yearAge60 = dates.eclBirthDate.getFullYear() + 60;
     const eventIndexYear = Math.min(yearAge60, retirementDate.getFullYear() - 2);
-    const yearStartCounting = birthday.getFullYear() + ELAPSED_YEARS_START_AGE - 1;
-    const dateStartCounting = new Date(birthday);
-    dateStartCounting.setFullYear(yearStartCounting);
-
-    const monthsDiff = monthsDifference(retirementDate, dateStartCounting) / 12;
-    const totalYears = Math.min(LOOKBACK_YEARS, monthsDiff);
+    // Elapsed years are whole calendar years, counted from the year after the worker attains 21 to the year before
+    // the event (disability, death or retirement) or the year they attain 62, whichever is earlier
+    const birthYear = dates.eclBirthDate.getFullYear();
+    const yearAttains21 = birthYear + ELAPSED_YEARS_START_AGE - 1;
+    const elapsedYears = Math.min(birthYear + EARLY_RETIREMENT_AGE, retirementDate.getFullYear()) - yearAttains21 - 1;
+    const totalYears = Math.min(LOOKBACK_YEARS, elapsedYears);
 
     return {
         birthday,
         retirementDate,
-        earnings,
+        earnings: capAtTaxableMaximum(earnings, asOf),
         dates,
         yearAge60,
         eventIndexYear,
-        yearStartCounting,
-        dateStartCounting,
         totalYears,
     };
+}
+
+/**
+ * Counts each year's earnings only up to that year's taxable maximum, as SSA does. Years after asOf's are in today's
+ * dollars, so like the SSA Quick Calculator they're limited to this year's maximum, even where a later one is known.
+ */
+function capAtTaxableMaximum(earnings: Earnings, asOf: Date): Earnings {
+    const thisYear = asOf.getFullYear();
+    const known = wageIndex.filter((entry) => entry.year <= thisYear);
+    const thisYearsMaximum = (known.length > 0 ? known[known.length - 1] : wageIndex[0]).taxMax;
+    return earnings.map((row) => {
+        const maximum =
+            row.year > thisYear ? thisYearsMaximum : wageIndex.find((entry) => entry.year === row.year)?.taxMax;
+        return maximum === undefined ? row : { ...row, earnings: Math.min(row.earnings, maximum) };
+    });
 }
 
 // Extracted validation logic

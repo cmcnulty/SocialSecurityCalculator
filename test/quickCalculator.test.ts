@@ -50,7 +50,7 @@ describe('Test calc', function () {
         it(`Test survivor earnings for ${testInput.testName}`, async () => {
             // SSA's survivor estimate assumes death "today" and counts earnings in the year of
             // death: the (uncapped) current earnings prorated by completed months (e.g. 11/12 in
-            // December), then capped at that year's taxable maximum.
+            // December). calc caps it at that year's taxable maximum.
             const survivorDate = testDate;
             const completedMonths = testDate.getMonth();
             const currentYearRow = testResults.commentData.find((row) => row.year === testYear);
@@ -60,7 +60,7 @@ describe('Test calc', function () {
                     row.year === testYear && currentYearRow
                         ? {
                               ...row,
-                              earnings: Math.min((testInput.earnings * completedMonths) / 12, currentYearRow.taxMax),
+                              earnings: (testInput.earnings * completedMonths) / 12,
                           }
                         : row,
                 )
@@ -85,6 +85,37 @@ describe('Test calc', function () {
                     10,
                 ),
             );
+        });
+    }
+});
+
+// The whole calculation from the Quick Calculator's own inputs, as a caller makes it: past earnings estimated from one
+// year's (rounded to $100, as the Quick Calculator shows them), then the same earnings every year until benefits
+// start, left uncapped for calc to limit to the taxable maximum.
+describe("From the Quick Calculator's inputs", function () {
+    for (const { testInput, testResults, scrapedDate } of testData) {
+        it(`Test retirement: ${testInput.testName}`, () => {
+            const asOf = asOfDate(scrapedDate);
+            const testYear = asOf.getFullYear();
+            const birthDate = new Date(testInput.birthDate);
+            const retirementDate = new Date(testInput.retirementDate);
+            if (isNaN(retirementDate.getTime())) {
+                retirementDate.setFullYear(testYear, 0, 1);
+            }
+            const lastYear = testInput.currentlyRetired ? (testInput.lastYear ?? undefined) : undefined;
+            const past = getEstimatedEarnings(birthDate, testInput.earnings, lastYear, 0.02, asOf).map(
+                ({ year, earnings }) => ({ year, earnings: Math.round(earnings / 100) * 100 }),
+            );
+            const future = [];
+            if (!testInput.currentlyRetired) {
+                for (let year = testYear + 1; year < retirementDate.getFullYear(); year++) {
+                    future.push({ year, earnings: testInput.earnings });
+                }
+            }
+
+            const result = calc(birthDate, retirementDate, [...past, ...future], asOf);
+            const expectedResult = parseInt(testResults.totalResult.toString().replace(/[^0-9.-]/g, ''), 10);
+            expect(result.NormalMonthlyBenefit).toEqual(expectedResult);
         });
     }
 });

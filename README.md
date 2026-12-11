@@ -52,7 +52,7 @@ console.log(`Monthly benefit: ${result.NormalMonthlyBenefit}`);
 ### From one salary, as the Quick Calculator does
 
 The SSA Quick Calculator asks only for this year's earnings. It estimates the past years from them, and assumes the
-same earnings each year until benefits start, up to this year's taxable maximum. This reproduces its results:
+same earnings each year until benefits start. This reproduces its results:
 
 ```typescript
 import { calc } from 'social-security-calculator';
@@ -65,11 +65,14 @@ const past = getEstimatedEarnings(birthday, 75000, undefined, 0.02).map(({ year,
 }));
 const future = [];
 for (let year = 2027; year < 2042; year++) {
-    future.push({ year, earnings: Math.min(75000, 184500) }); // 184,500: the taxable maximum for 2026
+    future.push({ year, earnings: 75000 });
 }
 
 const { NormalMonthlyBenefit } = calc(birthday, new Date(2042, 6, 1), [...past, ...future]);
 ```
+
+`calc` counts each year's earnings only up to its taxable maximum, so pass them uncapped. Like the Quick Calculator,
+it treats years after this one as today's dollars, and limits them to this year's maximum.
 
 ### Early Retirement Example
 

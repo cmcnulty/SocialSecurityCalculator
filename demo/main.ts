@@ -16,9 +16,6 @@ const today = new Date();
 const thisYear = today.getFullYear();
 const AGES = [62, 63, 64, 65, 66, 67, 68, 69, 70];
 
-/** The Quick Calculator counts future earnings up to this year's taxable maximum: amounts are in today's dollars */
-const taxMax = wageIndex.find((entry) => entry.year === thisYear)?.taxMax ?? wageIndex[wageIndex.length - 1].taxMax;
-
 $('version').textContent = `v${__VERSION__}`;
 $('dataYear').textContent = String(Math.max(...wageIndex.map((entry) => entry.year)));
 
@@ -66,7 +63,7 @@ function earningsRecord({ birthday, earnings, lastYear }: Inputs, start: Date): 
     const future: Earnings = [];
     if (lastYear === undefined) {
         for (let year = thisYear + 1; year < start.getFullYear(); year++) {
-            future.push({ year, earnings: Math.min(earnings, taxMax) });
+            future.push({ year, earnings });
         }
     }
     return { record: [...past, ...future].sort((a, b) => a.year - b.year), future: future.length };
@@ -84,7 +81,7 @@ function ifToday(inputs: Inputs) {
     const thisYearsRow = past.find((row) => row.year === thisYear);
     const survivorRecord =
         thisYearsRow && inputs.lastYear === undefined
-            ? [...before, { year: thisYear, earnings: Math.min((inputs.earnings * today.getMonth()) / 12, taxMax) }]
+            ? [...before, { year: thisYear, earnings: (inputs.earnings * today.getMonth()) / 12 }]
             : before;
     const survivors = survivorRecord.filter((row) => row.earnings > 0);
     return {
@@ -108,10 +105,10 @@ function code(inputs: Inputs, start: Date, futureYears: number): string {
     ];
     if (futureYears > 0) {
         lines.push(
-            `// The same earnings until benefits start, up to this year's taxable maximum`,
+            `// The same earnings until benefits start: calc limits each year to the taxable maximum`,
             `const future = [];`,
             `for (let year = ${thisYear + 1}; year < ${start.getFullYear()}; year++) {`,
-            `    future.push({ year, earnings: ${Math.min(earnings, taxMax)} });`,
+            `    future.push({ year, earnings: ${earnings} });`,
             `}`,
             '',
             `const { NormalMonthlyBenefit, AIME, PIA } = calc(birthday, new Date(${start.getFullYear()}, ${start.getMonth()}, 1), [...past, ...future]);`,

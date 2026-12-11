@@ -15,3 +15,9 @@ testName,birthDate,retirementDate,earnings,lastYear,currentlyRetired
 1933 birth,6/15/1933,06/15/2027,100000,2005,true
 default,6/15/1960,6/15/2027,60000,2025,false
 alpha,3/1/1955,,100000,2020,true
+"184,500 income",1/1/1980,1/1/2045,184500,2025,false
+"190,000 income",1/1/1980,1/1/2045,190000,2025,false
+"1,000,000 income",1/1/1980,1/1/2045,1000000,2025,false
+"250,000 near retirement",6/15/1963,7/1/2030,250000,2025,false
+"250,000 young",6/15/1998,7/1/2065,250000,2025,false
+"250,000 retired 2024",3/1/1965,4/1/2031,250000,2024,true
