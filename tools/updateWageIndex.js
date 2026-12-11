@@ -80,23 +80,41 @@ export function parseNotice(text, year) {
 
     let cola;
     let colaYear;
-    const colaMatch = t.match(/there will be an? ([\d.]+) percent cost-of-living increase in Social Security benefits effective December (\d{4})/i);
+    const colaMatch = t.match(
+        /there will be an? ([\d.]+) percent cost-of-living increase in Social Security benefits effective December (\d{4})/i,
+    );
     if (colaMatch) {
         cola = Number(colaMatch[1]);
         colaYear = Number(colaMatch[2]);
     } else {
-        const noColaMatch = t.match(/there will be no cost-of-living increase in Social Security benefits effective December (\d{4})/i);
+        const noColaMatch = t.match(
+            /there will be no cost-of-living increase in Social Security benefits effective December (\d{4})/i,
+        );
         if (!noColaMatch) {
-            throw new Error(`Could not find the cost-of-living increase in the ${year} notice; the notice wording may have changed`);
+            throw new Error(
+                `Could not find the cost-of-living increase in the ${year} notice; the notice wording may have changed`,
+            );
         }
         cola = 0;
         colaYear = Number(noColaMatch[1]);
     }
 
-    const awiMatch = match(/national average wage index for (\d{4}) is \$([\d,]+\.\d{2})/i, 'the national average wage index');
-    const taxMaxMatch = match(/contribution and benefit base (?:under title II of the Act )?will (?:be|remain) \$([\d,]+) for remuneration paid in (\d{4})/i, 'the contribution and benefit base');
-    const bendMatch = match(/\(PIA\) (?:benefit )?formula for workers who become eligible for benefits,? or who die before becoming eligible,? in (\d{4}),? will be \$([\d,]+) and \$([\d,]+)/i, 'the PIA bend points');
-    const familyMatch = match(/maximum family benefits for workers who become eligible for (?:retirement )?benefits,? or who die before becoming eligible,? in (\d{4}),? will be \$([\d,]+),? \$([\d,]+),? and \$([\d,]+)/i, 'the family maximum bend points');
+    const awiMatch = match(
+        /national average wage index for (\d{4}) is \$([\d,]+\.\d{2})/i,
+        'the national average wage index',
+    );
+    const taxMaxMatch = match(
+        /contribution and benefit base (?:under title II of the Act )?will (?:be|remain) \$([\d,]+) for remuneration paid in (\d{4})/i,
+        'the contribution and benefit base',
+    );
+    const bendMatch = match(
+        /\(PIA\) (?:benefit )?formula for workers who become eligible for benefits,? or who die before becoming eligible,? in (\d{4}),? will be \$([\d,]+) and \$([\d,]+)/i,
+        'the PIA bend points',
+    );
+    const familyMatch = match(
+        /maximum family benefits for workers who become eligible for (?:retirement )?benefits,? or who die before becoming eligible,? in (\d{4}),? will be \$([\d,]+),? \$([\d,]+),? and \$([\d,]+)/i,
+        'the family maximum bend points',
+    );
 
     const result = {
         year,
@@ -126,14 +144,16 @@ function validateNotice(n) {
     expectYear(n.bendPointsYear, n.year, 'PIA bend points');
     expectYear(n.familyMaxBendPointsYear, n.year, 'family maximum bend points');
 
-    const derive = (bases) => bases.map((b) => Math.round(b * n.awi / AWI_1977));
+    const derive = (bases) => bases.map((b) => Math.round((b * n.awi) / AWI_1977));
     const pia = derive(PIA_BEND_BASES);
     const fam = derive(FAMILY_MAX_BEND_BASES);
     if (pia.join() !== n.bendPoints.join()) {
         problems.push(`PIA bend points ${n.bendPoints} don't match ${pia} derived from AWI ${n.awi}`);
     }
     if (fam.join() !== n.familyMaxBendPoints.join()) {
-        problems.push(`family maximum bend points ${n.familyMaxBendPoints} don't match ${fam} derived from AWI ${n.awi}`);
+        problems.push(
+            `family maximum bend points ${n.familyMaxBendPoints} don't match ${fam} derived from AWI ${n.awi}`,
+        );
     }
     if (!(n.cola >= 0 && n.cola < 20)) problems.push(`implausible COLA ${n.cola}`);
     if (problems.length) {
@@ -146,10 +166,20 @@ function validateNotice(n) {
 
 export function parseWageIndexSource(source) {
     const [historicalPart, futurePart = ''] = source.split('export const wageIndexFuture');
-    const entries = [...historicalPart.matchAll(/"year":\s*(\d+),\s*"taxMax":\s*(\d+),\s*"cola":\s*([\d.]+),?\s*(?:\/\/[^\n]*)?\s*"awi":\s*([\d.]+)/g)]
-        .map(([, year, taxMax, cola, awi]) => ({ year: Number(year), taxMax: Number(taxMax), cola: Number(cola), awi: Number(awi) }));
-    const future = [...futurePart.matchAll(/year:\s*(\d+),\s*awi:\s*([\d.]+)/g)]
-        .map(([, year, awi]) => ({ year: Number(year), awi: Number(awi) }));
+    const entries = [
+        ...historicalPart.matchAll(
+            /"year":\s*(\d+),\s*"taxMax":\s*(\d+),\s*"cola":\s*([\d.]+),?\s*(?:\/\/[^\n]*)?\s*"awi":\s*([\d.]+)/g,
+        ),
+    ].map(([, year, taxMax, cola, awi]) => ({
+        year: Number(year),
+        taxMax: Number(taxMax),
+        cola: Number(cola),
+        awi: Number(awi),
+    }));
+    const future = [...futurePart.matchAll(/year:\s*(\d+),\s*awi:\s*([\d.]+)/g)].map(([, year, awi]) => ({
+        year: Number(year),
+        awi: Number(awi),
+    }));
     if (entries.length === 0) {
         throw new Error('Could not parse any wageIndex entries from src/wage-index.ts');
     }
@@ -162,7 +192,9 @@ export function renderWageIndexSource({ entries, future, cutoff, noticeYear, pro
         const projectedAwi = e.year > cutoff;
         const projectedCola = e.year >= noticeYear;
         const colaComment = projectedCola ? ` // projected (${projectionSource}); announced Oct ${e.year}` : '';
-        const awiComment = projectedAwi ? ` // projected (${projectionSource}); final value published Oct ${e.year + 1}` : '';
+        const awiComment = projectedAwi
+            ? ` // projected (${projectionSource}); final value published Oct ${e.year + 1}`
+            : '';
         return [
             '        {',
             `          "year": ${e.year},`,
@@ -173,7 +205,7 @@ export function renderWageIndexSource({ entries, future, cutoff, noticeYear, pro
         ].join('\n');
     });
     const futureLines = future.map((f) => `  { year: ${f.year}, awi: ${f.awi.toFixed(2)} }`);
-    return `import { WageIndex } from './model.js';
+    return `import type { WageIndex } from './model.js';
 
 // Generated by tools/updateWageIndex.js from SSA's annual "Cost-of-Living Increase and Other
 // Determinations" Federal Register notice; see also https://www.ssa.gov/OACT/COLA/awiseries.html
@@ -195,17 +227,21 @@ export function readCutoff(constantsSource) {
 }
 
 export function writeCutoff(constantsSource, cutoff) {
-    return constantsSource.replace(/export const WAGE_INDEX_CUTOFF = \d{4};[^\n]*/,
-        `export const WAGE_INDEX_CUTOFF = ${cutoff}; // latest year with a final (published) AWI`);
+    return constantsSource.replace(
+        /export const WAGE_INDEX_CUTOFF = \d{4};[^\n]*/,
+        `export const WAGE_INDEX_CUTOFF = ${cutoff}; // latest year with a final (published) AWI`,
+    );
 }
 
 /** True when the wage index already contains everything from the notice. */
 export function isUpToDate(entries, cutoff, notice) {
     const byYear = new Map(entries.map((e) => [e.year, e]));
-    return cutoff >= notice.awiYear
-        && byYear.get(notice.awiYear)?.awi === notice.awi
-        && byYear.get(notice.colaYear)?.cola === notice.cola
-        && byYear.get(notice.taxMaxYear)?.taxMax === notice.taxMax;
+    return (
+        cutoff >= notice.awiYear &&
+        byYear.get(notice.awiYear)?.awi === notice.awi &&
+        byYear.get(notice.colaYear)?.cola === notice.cola &&
+        byYear.get(notice.taxMaxYear)?.taxMax === notice.taxMax
+    );
 }
 
 /**
@@ -222,8 +258,8 @@ export function applyUpdate(entries, future, notice, scrape) {
     for (const r of scrape ?? []) {
         for (const c of r.testResults?.commentData ?? []) scrapeRows.set(c.year, c);
     }
-    const scrapeIsCurrent = scrapeRows.get(notice.awiYear)?.awi === notice.awi
-        && scrapeRows.get(notice.colaYear)?.cola === notice.cola;
+    const scrapeIsCurrent =
+        scrapeRows.get(notice.awiYear)?.awi === notice.awi && scrapeRows.get(notice.colaYear)?.cola === notice.cola;
     const scrapedDate = scrape?.[0]?.scrapedDate;
 
     const ensure = (year) => {
@@ -235,7 +271,7 @@ export function applyUpdate(entries, future, notice, scrape) {
                 year,
                 taxMax: prev.taxMax,
                 cola: prev.cola,
-                awi: Number((prev.awi * prev.awi / prev2.awi).toFixed(2)), // extrapolate recent growth
+                awi: Number(((prev.awi * prev.awi) / prev2.awi).toFixed(2)), // extrapolate recent growth
             });
             notes.push(`created ${year} entry (extrapolated AWI/COLA until projections are available)`);
         }
@@ -264,9 +300,11 @@ export function applyUpdate(entries, future, notice, scrape) {
             .map((c) => ({ year: c.year, awi: c.awi }));
         projectionSource = `SSA Quick Calculator, scraped ${scrapedDate}`;
     } else {
-        notes.push(scrape
-            ? `the Quick Calculator scrape (${scrapedDate}) predates this notice; kept existing projections. Re-run npm run test:scrape, then this tool`
-            : 'no Quick Calculator scrape found; kept existing projections');
+        notes.push(
+            scrape
+                ? `the Quick Calculator scrape (${scrapedDate}) predates this notice; kept existing projections. Re-run npm run test:scrape, then this tool`
+                : 'no Quick Calculator scrape found; kept existing projections',
+        );
         projectionSource = 'SSA Quick Calculator; not yet refreshed for this notice';
     }
 
@@ -281,7 +319,9 @@ function defaultNoticeYear(now = new Date()) {
 
 async function writeGithubOutput(values) {
     if (!process.env.GITHUB_OUTPUT) return;
-    const lines = Object.entries(values).map(([k, v]) => `${k}=${v}`).join('\n');
+    const lines = Object.entries(values)
+        .map(([k, v]) => `${k}=${v}`)
+        .join('\n');
     await fs.appendFile(process.env.GITHUB_OUTPUT, `${lines}\n`);
 }
 
@@ -309,7 +349,9 @@ async function main() {
     console.log(`  COLA (Dec ${notice.colaYear}): ${notice.cola}%`);
     console.log(`  AWI ${notice.awiYear}: ${notice.awi}`);
     console.log(`  Tax max ${notice.taxMaxYear}: ${notice.taxMax}`);
-    console.log(`  Bend points ${notice.year}: ${notice.bendPoints.join(' / ')}; family max: ${notice.familyMaxBendPoints.join(' / ')} (verified against AWI)`);
+    console.log(
+        `  Bend points ${notice.year}: ${notice.bendPoints.join(' / ')}; family max: ${notice.familyMaxBendPoints.join(' / ')} (verified against AWI)`,
+    );
 
     if (args.check) {
         const needed = !isUpToDate(entries, cutoff, notice);

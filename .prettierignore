@@ -1,0 +1,9 @@
+dist/
+coverage/
+site/
+package-lock.json
+.claude/
+
+# Written by tools/updateWageIndex.js and tools/getTestData.js, which read them back in their own layout
+src/wage-index.ts
+test/data/

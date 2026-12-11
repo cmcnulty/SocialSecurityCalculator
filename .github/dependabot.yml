@@ -1,18 +1,16 @@
-# To get started with Dependabot version updates, you'll need to specify which
-# package ecosystems to update and where the package manifests are located.
-# Please see the documentation for all configuration options:
-# https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
-
+# From cmcnulty/workflows. GitHub Actions versions aren't updated here: Dependabot updates them in the templates
+# there, and sync.js copies them into every package.
 version: 2
 updates:
-  - package-ecosystem: "npm" # See documentation for possible values
-    directory: "/" # Location of package manifests
+  - package-ecosystem: npm
+    directory: /
     schedule:
-      interval: "weekly"
+      interval: weekly
+    groups:
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
     ignore:
-      # ts-jest does not support TypeScript 7 (native compiler) yet; stay on 6.x until it does.
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
-      # Keep Node type definitions on the minimum supported runtime (engines.node, .nvmrc).
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
+      # typescript-eslint supports TypeScript < 6.1. Remove this once it supports newer versions.
+      - dependency-name: typescript
+        versions: ['>=6.1.0']

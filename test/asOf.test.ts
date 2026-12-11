@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { calc } from '../src/index.js';
 import { getEstimatedEarnings } from '../src/estimatedEarnings/index.js';
 import { wageIndex } from '../src/wage-index.js';
@@ -25,7 +26,9 @@ describe('asOf', () => {
     });
 
     it('defaults to the current date', () => {
-        expect(calc(birthDate, retirementDate, earnings)).toEqual(calc(birthDate, retirementDate, earnings, new Date()));
+        expect(calc(birthDate, retirementDate, earnings)).toEqual(
+            calc(birthDate, retirementDate, earnings, new Date()),
+        );
     });
 
     it('rejects an invalid asOf', () => {

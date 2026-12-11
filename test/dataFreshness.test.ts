@@ -2,6 +2,7 @@
 // they start failing in December if next year's figures (published by SSA each October in the
 // "Cost-of-Living Increase and Other Determinations" notice) haven't been added yet.
 // Fix with: npm run test:scrape && npm run update:wageIndex
+import { describe, expect, it } from 'vitest';
 import { wageIndex } from '../src/wage-index.js';
 import { WAGE_INDEX_CUTOFF } from '../src/constants.js';
 import { getEstimatedEarnings } from '../src/estimatedEarnings/index.js';
@@ -28,7 +29,9 @@ describe('wage index freshness', () => {
 
     it(`uses the latest final AWI year (WAGE_INDEX_CUTOFF >= ${requiredThroughYear - 2})`, () => {
         if (WAGE_INDEX_CUTOFF < requiredThroughYear - 2) {
-            throw new Error(`WAGE_INDEX_CUTOFF is ${WAGE_INDEX_CUTOFF} but the ${requiredThroughYear - 2} AWI should be final; ${hint}`);
+            throw new Error(
+                `WAGE_INDEX_CUTOFF is ${WAGE_INDEX_CUTOFF} but the ${requiredThroughYear - 2} AWI should be final; ${hint}`,
+            );
         }
     });
 
@@ -36,7 +39,9 @@ describe('wage index freshness', () => {
         const birthDate = new Date(currentYear - 40, 0, 15);
         expect(() => getEstimatedEarnings(birthDate, 60000, undefined, 0, now)).not.toThrow();
         if (nextYearRequired) {
-            expect(() => getEstimatedEarnings(birthDate, 60000, undefined, 0, new Date(currentYear + 1, 0, 2))).not.toThrow();
+            expect(() =>
+                getEstimatedEarnings(birthDate, 60000, undefined, 0, new Date(currentYear + 1, 0, 2)),
+            ).not.toThrow();
         }
     });
 
