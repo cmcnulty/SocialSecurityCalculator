@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>social-security-calculator: Social Security benefit estimates</title>
+        <meta
+            name="description"
+            content="Estimate Social Security retirement, disability and survivor benefits in JavaScript and TypeScript, matching the SSA Quick Calculator."
+        />
+        <link rel="stylesheet" href="./style.css" />
+    </head>
+    <body>
+        <header>
+            <h1>social-security-calculator</h1>
+            <p class="lede">
+                Social Security benefit estimates for JavaScript and TypeScript, worked out with the SSA's own formulas
+                and tested against its
+                <a href="https://www.ssa.gov/OACT/quickcalc/">Quick Calculator</a>: retirement at any age from 62 to 70,
+                disability, and survivors.
+            </p>
+            <pre class="install"><code>npm install social-security-calculator</code></pre>
+        </header>
+
+        <main>
+            <form id="inputs" aria-label="Calculator inputs">
+                <label>Date of birth <input name="birthday" type="date" value="1975-06-15" required /></label>
+                <label
+                    >Yearly earnings <input name="earnings" type="number" min="0" step="1000" value="75000" required
+                /></label>
+                <label
+                    >Last year with earnings
+                    <input name="lastYear" type="number" min="1960" step="1" placeholder="Still working" />
+                </label>
+                <p class="hint">
+                    Earnings are for this year, or for the last year worked if you've stopped. Leave the last year blank
+                    if you're still working: you keep earning the same until benefits start.
+                </p>
+                <label
+                    >Start benefits at age <output name="ageShown" for="age"></output>
+                    <input name="age" id="age" type="range" min="62" max="70" step="1" value="67" />
+                </label>
+            </form>
+
+            <section id="results" class="results" aria-live="polite">
+                <p id="error" class="error" hidden></p>
+                <div class="stats">
+                    <div>
+                        <span class="label">Monthly benefit at <span id="claimAge"></span></span
+                        ><span id="benefit" class="value"></span>
+                    </div>
+                    <div>
+                        <span class="label">Average indexed monthly earnings</span><span id="aime" class="value"></span>
+                    </div>
+                    <div><span class="label">Primary insurance amount</span><span id="pia" class="value"></span></div>
+                </div>
+
+                <h2>Monthly benefit by the age it starts</h2>
+                <div class="chart"><canvas id="chart"></canvas></div>
+                <p class="described">
+                    <span class="label"
+                        >The chart, described by <a href="https://cmcnulty.github.io/chart2text/">chart2text</a></span
+                    >
+                    <span id="chartDescription"></span>
+                </p>
+
+                <h2>If you became disabled or died this year</h2>
+                <div class="stats">
+                    <div><span class="label">Disability benefit</span><span id="disability" class="value"></span></div>
+                    <div><span class="label">Each surviving child</span><span id="child" class="value"></span></div>
+                    <div><span class="label">Family maximum</span><span id="familyMax" class="value"></span></div>
+                </div>
+
+                <h2>The code for the benefit at <span id="codeAge"></span></h2>
+                <pre><code id="code"></code></pre>
+                <details>
+                    <summary>Earnings record</summary>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Year</th>
+                                <th scope="col">Earnings</th>
+                                <th scope="col"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="table"></tbody>
+                    </table>
+                </details>
+            </section>
+        </main>
+
+        <footer>
+            <span id="version"></span> · <a href="https://github.com/cmcnulty/SocialSecurityCalculator">GitHub</a> ·
+            <a href="https://www.npmjs.com/package/social-security-calculator">npm</a> ·
+            <a href="./coverage/">Test coverage</a>
+            <p>
+                Amounts are in today's dollars, with the SSA figures for <span id="dataYear"></span>. An estimate, not a
+                statement of benefits: your own record is at
+                <a href="https://www.ssa.gov/myaccount/">my Social Security</a>.
+            </p>
+        </footer>
+        <script type="module" src="./main.ts"></script>
+    </body>
+</html>

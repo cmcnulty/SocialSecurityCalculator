@@ -1,4 +1,3 @@
-
 // Constants
 export const EARLY_RETIREMENT_AGE = 62;
 export const WAGE_INDEX_CUTOFF = 2025; // latest year with a final (published) AWI
@@ -23,13 +22,13 @@ export const CHILD_SURVIVOR_BENEFIT_PERCENTAGE = 0.75; // 75% of PIA for child s
 export const DISABILITY_LAST_EARNINGS_YEARS_THRESHOLD = 5;
 
 export const PIA_PERCENTAGES = {
-  FIRST_BRACKET: 0.9,
-  SECOND_BRACKET: 0.32,
-  THIRD_BRACKET: 0.15
+    FIRST_BRACKET: 0.9,
+    SECOND_BRACKET: 0.32,
+    THIRD_BRACKET: 0.15,
 } as const;
 
 export const EARLY_RETIREMENT_REDUCTION = {
-  FIRST_MONTHS: 36,
-  FIRST_MONTHS_RATE: 5 / 9 * 0.01, // 5/9 of 1%
-  ADDITIONAL_MONTHS_RATE: 5 / 12 * 0.01 // 5/12 of 1%
+    FIRST_MONTHS: 36,
+    FIRST_MONTHS_RATE: (5 / 9) * 0.01, // 5/9 of 1%
+    ADDITIONAL_MONTHS_RATE: (5 / 12) * 0.01, // 5/12 of 1%
 } as const;

@@ -1,4 +1,4 @@
-import { Earnings } from '../model.js';
+import type { Earnings } from '../model.js';
 import { wageIndex } from '../wage-index.js';
 import { getEnglishCommonLawDate } from '../index.js';
 const YOUTH_FACTOR = 8;
@@ -11,7 +11,13 @@ const WORK_START_AGE = 18;
  * @param lastYearWorked Last year with earnings (defaults to the asOf year)
  * @param asOf The date the estimate is made "as of" (defaults to now); its year is the current year
  */
-export function getEstimatedEarnings(birthDate: Date, lastWage: number, lastYearWorked?: number, earningGrowthRate: number = 0, asOf: Date = new Date()) {
+export function getEstimatedEarnings(
+    birthDate: Date,
+    lastWage: number,
+    lastYearWorked?: number,
+    earningGrowthRate: number = 0,
+    asOf: Date = new Date(),
+) {
     if (!(asOf instanceof Date) || isNaN(asOf.getTime())) {
         throw new Error('asOf must be a valid Date');
     }
@@ -28,16 +34,20 @@ export function getEstimatedEarnings(birthDate: Date, lastWage: number, lastYear
     const wageResults: Earnings = [];
     for (let i = lastYear; i >= workStartYear; i--) {
         const year = i;
-        const nextYear = (i + 1);
+        const nextYear = i + 1;
         // one-time age adjustment for youth
-        const youthAdjustment = (i === yearTurned22 ? YOUTH_FACTOR : 1);
+        const youthAdjustment = i === yearTurned22 ? YOUTH_FACTOR : 1;
 
         wageResults.push({
-          year,
-          earnings: (i === lastYear)
-              ? lastWage
-              : (wageResults.find((entry) => entry.year === nextYear)?.earnings as number) * getReductionFactor(i, currentYear) / (1 + earningGrowthRate) / youthAdjustment
-        })
+            year,
+            earnings:
+                i === lastYear
+                    ? lastWage
+                    : ((wageResults.find((entry) => entry.year === nextYear)?.earnings as number) *
+                          getReductionFactor(i, currentYear)) /
+                      (1 + earningGrowthRate) /
+                      youthAdjustment,
+        });
     }
 
     // Cap wages at taxable maximum

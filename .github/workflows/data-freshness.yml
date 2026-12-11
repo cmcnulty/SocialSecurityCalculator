@@ -1,0 +1,25 @@
+name: Data freshness
+
+# SSA announces next year's figures in October. The data-freshness tests fail from December if they're missing, so
+# this runs the tests every Monday in December even when nothing is pushed. (The Update SSA wage index workflow opens
+# the pull request that adds them.)
+
+on:
+  schedule:
+    - cron: '0 14 * 12 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test

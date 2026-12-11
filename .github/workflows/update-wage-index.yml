@@ -28,8 +28,8 @@ jobs:
     env:
       YEAR: ${{ inputs.year }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -87,7 +87,7 @@ jobs:
             Before merging:
             - If tests failed, SSA may have changed how the Quick Calculator computes estimates; compare the failing cases with the scraped results.
             - If the scrape failed (ssa.gov can block CI runners), run `npm run test:scrape && npm run update:wageIndex` locally and push to this branch.
-            - After merging, bump the version and publish.
+            - After merging, release it with `npm run release:patch`.
 
             See the workflow run for details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
