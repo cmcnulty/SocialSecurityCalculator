@@ -37,10 +37,11 @@ describe('wage index freshness', () => {
 
     it('can estimate earnings for the current year and the next', () => {
         const birthDate = new Date(currentYear - 40, 0, 15);
-        expect(() => getEstimatedEarnings(birthDate, 60000, undefined, 0, now)).not.toThrow();
+        const benefitsStart = new Date(currentYear + 27, 0, 15);
+        expect(() => getEstimatedEarnings(birthDate, 60000, benefitsStart, { asOf: now })).not.toThrow();
         if (nextYearRequired) {
             expect(() =>
-                getEstimatedEarnings(birthDate, 60000, undefined, 0, new Date(currentYear + 1, 0, 2)),
+                getEstimatedEarnings(birthDate, 60000, benefitsStart, { asOf: new Date(currentYear + 1, 0, 2) }),
             ).not.toThrow();
         }
     });

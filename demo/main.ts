@@ -51,22 +51,9 @@ function read(): Inputs | string {
 /** Benefits start the month after the birthday the claiming age is reached on */
 const startDate = (birthday: Date, age: number) => new Date(birthday.getFullYear() + age, birthday.getMonth() + 1, 1);
 
-/**
- * The earnings record the SSA Quick Calculator uses: past years estimated from this year's earnings (rounded to $100,
- * as it does), then the same earnings each year until benefits start, unless work has stopped.
- */
-function earningsRecord({ birthday, earnings, lastYear }: Inputs, start: Date): { record: Earnings; future: number } {
-    const past = getEstimatedEarnings(birthday, earnings, lastYear, 0.02, today).map(({ year, earnings }) => ({
-        year,
-        earnings: Math.round(earnings / 100) * 100,
-    }));
-    const future: Earnings = [];
-    if (lastYear === undefined) {
-        for (let year = thisYear + 1; year < start.getFullYear(); year++) {
-            future.push({ year, earnings });
-        }
-    }
-    return { record: [...past, ...future].sort((a, b) => a.year - b.year), future: future.length };
+/** The earnings record the SSA Quick Calculator uses, for benefits starting on the given date */
+function earningsRecord({ birthday, earnings, lastYear }: Inputs, start: Date): Earnings {
+    return getEstimatedEarnings(birthday, earnings, start, { lastYear, asOf: today });
 }
 
 /**
@@ -74,7 +61,7 @@ function earningsRecord({ birthday, earnings, lastYear }: Inputs, start: Date): 
  * earnings before this year; survivors also count this year's, for the months worked so far.
  */
 function ifToday(inputs: Inputs) {
-    const past = earningsRecord(inputs, today).record;
+    const past = earningsRecord(inputs, today);
     const before = past.filter((row) => row.year < thisYear);
     const disability = before.length > 0 ? calc(inputs.birthday, today, before, today).DisabilityEarnings : 0;
 
@@ -90,35 +77,20 @@ function ifToday(inputs: Inputs) {
     };
 }
 
-function code(inputs: Inputs, start: Date, futureYears: number): string {
+function code(inputs: Inputs, start: Date): string {
     const { birthday, earnings, lastYear } = inputs;
+    const options = lastYear === undefined ? '' : `, { lastYear: ${lastYear} }`;
     const lines = [
         `import { calc } from 'social-security-calculator';`,
         `import { getEstimatedEarnings } from 'social-security-calculator/estimatedEarnings';`,
         '',
         `const birthday = new Date(${birthday.getFullYear()}, ${birthday.getMonth()}, ${birthday.getDate()});`,
-        `// Past earnings, estimated from ${lastYear === undefined ? "this year's" : `${lastYear}'s`} as the SSA Quick Calculator does`,
-        `const past = getEstimatedEarnings(birthday, ${earnings}, ${lastYear ?? 'undefined'}, 0.02).map(({ year, earnings }) => ({`,
-        `    year,`,
-        `    earnings: Math.round(earnings / 100) * 100,`,
-        `}));`,
+        `const start = new Date(${start.getFullYear()}, ${start.getMonth()}, 1);`,
+        `// The earnings record the SSA Quick Calculator estimates from ${lastYear === undefined ? "this year's" : `${lastYear}'s`} earnings`,
+        `const earnings = getEstimatedEarnings(birthday, ${earnings}, start${options});`,
+        '',
+        `const { NormalMonthlyBenefit, AIME, PIA } = calc(birthday, start, earnings);`,
     ];
-    if (futureYears > 0) {
-        lines.push(
-            `// The same earnings until benefits start: calc limits each year to the taxable maximum`,
-            `const future = [];`,
-            `for (let year = ${thisYear + 1}; year < ${start.getFullYear()}; year++) {`,
-            `    future.push({ year, earnings: ${earnings} });`,
-            `}`,
-            '',
-            `const { NormalMonthlyBenefit, AIME, PIA } = calc(birthday, new Date(${start.getFullYear()}, ${start.getMonth()}, 1), [...past, ...future]);`,
-        );
-    } else {
-        lines.push(
-            '',
-            `const { NormalMonthlyBenefit, AIME, PIA } = calc(birthday, new Date(${start.getFullYear()}, ${start.getMonth()}, 1), past);`,
-        );
-    }
     return lines.join('\n');
 }
 
@@ -201,8 +173,8 @@ function render() {
     try {
         const byAge = AGES.map((age) => {
             const start = startDate(inputs.birthday, age);
-            const { record, future } = earningsRecord(inputs, start);
-            return { age, start, record, future, result: calc(inputs.birthday, start, record, today) };
+            const record = earningsRecord(inputs, start);
+            return { age, start, record, result: calc(inputs.birthday, start, record, today) };
         });
         const chosen = byAge.find((r) => r.age === inputs.age)!;
         const { disability, survivors } = ifToday(inputs);
@@ -215,7 +187,7 @@ function render() {
         show('disability', money.format(disability));
         show('child', money.format(survivors?.survivingChild ?? 0));
         show('familyMax', money.format(survivors?.familyMaximum ?? 0));
-        show('code', code(inputs, chosen.start, chosen.future));
+        show('code', code(inputs, chosen.start));
         $('table').innerHTML = chosen.record
             .map(
                 ({ year, earnings }) =>
