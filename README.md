@@ -52,24 +52,22 @@ console.log(`Monthly benefit: ${result.NormalMonthlyBenefit}`);
 ### From one salary, as the Quick Calculator does
 
 The SSA Quick Calculator asks only for this year's earnings. It estimates the past years from them, and assumes the
-same earnings each year until benefits start, up to this year's taxable maximum. This reproduces its results:
+same earnings each year until benefits start. `getEstimatedEarnings` builds the same earnings record, so this
+reproduces its results:
 
 ```typescript
 import { calc } from 'social-security-calculator';
 import { getEstimatedEarnings } from 'social-security-calculator/estimatedEarnings';
 
 const birthday = new Date(1975, 5, 15);
-const past = getEstimatedEarnings(birthday, 75000, undefined, 0.02).map(({ year, earnings }) => ({
-    year,
-    earnings: Math.round(earnings / 100) * 100, // the Quick Calculator rounds its estimates to $100
-}));
-const future = [];
-for (let year = 2027; year < 2042; year++) {
-    future.push({ year, earnings: Math.min(75000, 184500) }); // 184,500: the taxable maximum for 2026
-}
+const start = new Date(2042, 6, 1);
+const earnings = getEstimatedEarnings(birthday, 75000, start);
 
-const { NormalMonthlyBenefit } = calc(birthday, new Date(2042, 6, 1), [...past, ...future]);
+const { NormalMonthlyBenefit } = calc(birthday, start, earnings);
 ```
+
+`calc` counts each year's earnings only up to its taxable maximum, so a record of your own can be passed uncapped.
+Like the Quick Calculator, it treats years after this one as today's dollars, and limits them to this year's maximum.
 
 ### Early Retirement Example
 
@@ -106,15 +104,28 @@ Calculates Social Security retirement, disability and survivor benefits.
 - `earnings`: Array of yearly earnings records
 - `asOf` (optional): The date the estimate is made "as of"; defaults to now. It determines which cost-of-living adjustments have taken effect (the COLA announced for year Y applies from January Y+1), so passing a fixed date makes results reproducible.
 
-#### `getEstimatedEarnings(birthDate: Date, lastWage: number, lastYearWorked?: number, earningGrowthRate?: number, asOf?: Date): Earnings`
+#### `getEstimatedEarnings(birthDate: Date, earnings: number, benefitsStart: Date, options?): Earnings`
 
-Estimates a past earnings history from a single current (or last) wage by scaling backwards with the national average wage index, as the SSA Quick Calculator does. Import it from `social-security-calculator/estimatedEarnings`. `lastYearWorked` defaults to the `asOf` year, and `asOf` defaults to now.
+The earnings record the SSA Quick Calculator uses, from one year's earnings. Import it from
+`social-security-calculator/estimatedEarnings`.
 
-**Returns:**
+- Past years are estimated backwards from `earnings` by the national average wage index, assuming earnings grew 2% a
+  year faster than it, and rounded to $100.
+- While still working, every year after this one until `benefitsStart`'s has the same `earnings`.
+- Each year is limited to its taxable maximum, and years after this one to this year's.
 
-- `BenefitCalculationResult` object containing:
-    - `AIME`: Average Indexed Monthly Earnings
-    - `NormalMonthlyBenefit`: Monthly benefit amount (in dollars)
+**Parameters:**
+
+- `birthDate`: Date of birth
+- `earnings`: This year's earnings, or the last year's if work has stopped
+- `benefitsStart`: When benefits start; future earnings run through the year before
+- `options` (optional):
+    - `lastYear`: The last year with earnings, if work has stopped
+    - `earningGrowthRate`: Yearly growth above the average wage index for estimating past years (default `0.02`, as
+      the Quick Calculator assumes)
+    - `asOf`: The date the estimate is made "as of"; its year is the current year. Defaults to now.
+
+**Returns:** `Earnings`, oldest year first.
 
 #### `calculatePIA(AIME: number, baseYear?: number): number`
 

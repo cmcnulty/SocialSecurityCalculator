@@ -50,7 +50,7 @@ describe('Test calc', function () {
         it(`Test survivor earnings for ${testInput.testName}`, async () => {
             // SSA's survivor estimate assumes death "today" and counts earnings in the year of
             // death: the (uncapped) current earnings prorated by completed months (e.g. 11/12 in
-            // December), then capped at that year's taxable maximum.
+            // December). calc caps it at that year's taxable maximum.
             const survivorDate = testDate;
             const completedMonths = testDate.getMonth();
             const currentYearRow = testResults.commentData.find((row) => row.year === testYear);
@@ -60,7 +60,7 @@ describe('Test calc', function () {
                     row.year === testYear && currentYearRow
                         ? {
                               ...row,
-                              earnings: Math.min((testInput.earnings * completedMonths) / 12, currentYearRow.taxMax),
+                              earnings: (testInput.earnings * completedMonths) / 12,
                           }
                         : row,
                 )
@@ -89,35 +89,42 @@ describe('Test calc', function () {
     }
 });
 
-describe('Test estimated previous earnings', function () {
-    for (const { testInput, testResults, scrapedDate } of testData) {
-        it(`Test ${testInput.testName}`, async () => {
-            const birthDate = new Date(testInput.birthDate);
-            const asOf = asOfDate(scrapedDate);
-            const testYear = asOf.getFullYear();
-            const expected = getEstimatedEarnings(
-                birthDate,
-                testInput.earnings,
-                testInput.lastYear || undefined,
-                0.02,
-                asOf,
-            );
-            const actual = testResults.commentData
-                .map((row) => ({
-                    year: row.year,
-                    earnings: row.earnings,
-                }))
-                .filter((row) => row.year <= (testInput.lastYear || testYear));
+// The Quick Calculator's own inputs: the dates are "as of" the scrape date, and a blank retirement date means
+// January 1 of that year
+function quickCalculatorInputs({ testInput, scrapedDate }: (typeof testData)[number]) {
+    const asOf = asOfDate(scrapedDate);
+    const benefitsStart = new Date(testInput.retirementDate);
+    if (isNaN(benefitsStart.getTime())) {
+        benefitsStart.setFullYear(asOf.getFullYear(), 0, 1);
+    }
+    return {
+        birthDate: new Date(testInput.birthDate),
+        benefitsStart,
+        options: { lastYear: testInput.currentlyRetired ? (testInput.lastYear ?? undefined) : undefined, asOf },
+    };
+}
 
-            const sortedActual = actual.sort((a, b) => b.year - a.year);
+describe("The Quick Calculator's earnings record", function () {
+    for (const entry of testData) {
+        it(`Test ${entry.testInput.testName}`, () => {
+            const { birthDate, benefitsStart, options } = quickCalculatorInputs(entry);
+            const expected = entry.testResults.commentData
+                .filter((row) => row.earnings > 0)
+                .map((row) => ({ year: row.year, earnings: row.earnings }));
+            expect(getEstimatedEarnings(birthDate, entry.testInput.earnings, benefitsStart, options)).toEqual(expected);
+        });
+    }
+});
 
-            // round expected to nearest hundred, i.e 105371.63 => 105400
-            const roundedExpected = expected.map((row) => ({
-                year: row.year,
-                earnings: Math.round(Math.round(row.earnings) / 100) * 100,
-            }));
-
-            expect(roundedExpected).toEqual(sortedActual);
+// The whole calculation from the Quick Calculator's inputs alone, as a caller makes it
+describe("From the Quick Calculator's inputs", function () {
+    for (const entry of testData) {
+        it(`Test retirement: ${entry.testInput.testName}`, () => {
+            const { birthDate, benefitsStart, options } = quickCalculatorInputs(entry);
+            const earnings = getEstimatedEarnings(birthDate, entry.testInput.earnings, benefitsStart, options);
+            const result = calc(birthDate, benefitsStart, earnings, options.asOf);
+            const expectedResult = parseInt(entry.testResults.totalResult.toString().replace(/[^0-9.-]/g, ''), 10);
+            expect(result.NormalMonthlyBenefit).toEqual(expectedResult);
         });
     }
 });
