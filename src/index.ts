@@ -210,25 +210,9 @@ function validateInputs(birthday: Date, retirementDate: Date, earnings: Earnings
 // Retirement date calculations
 function calculateRetirementDates(birthday: Date, retirementDate: Date): RetirementDates {
     const eclBirthDate = getEnglishCommonLawDate(birthday);
-    const fraMonths = getFullRetirementMonths(eclBirthDate);
-
-    const earliestRetirement = new Date(
-        eclBirthDate.getFullYear() + EARLY_RETIREMENT_AGE,
-        eclBirthDate.getMonth(),
-        eclBirthDate.getDate(),
-    );
-
-    const fullRetirement = new Date(
-        eclBirthDate.getFullYear(),
-        eclBirthDate.getMonth() + fraMonths,
-        eclBirthDate.getDate(),
-    );
-
-    const maxRetirement = new Date(
-        eclBirthDate.getFullYear() + MAX_RETIREMENT_AGE,
-        eclBirthDate.getMonth(),
-        eclBirthDate.getDate(),
-    );
+    const earliestRetirement = getDateAttained(eclBirthDate, EARLY_RETIREMENT_AGE * 12);
+    const fullRetirement = getDateAttained(eclBirthDate, getFullRetirementMonths(eclBirthDate));
+    const maxRetirement = getDateAttained(eclBirthDate, MAX_RETIREMENT_AGE * 12);
 
     const adjusted = retirementDate > maxRetirement ? maxRetirement : retirementDate;
 
@@ -255,7 +239,8 @@ function retirementDateAdjustedPayment(dates: RetirementDates, colaAdjustedPIA: 
         adjustedBenefits = calculateDelayedRetirementIncrease(dates.eclBirthDate, colaAdjustedPIA, earlyRetireMonths);
     }
 
-    return Math.floor(adjustedBenefits);
+    // Like SSA, down to ten cents and then to a dollar
+    return Math.floor(roundToFloorTenCents(adjustedBenefits));
 }
 
 // COLA adjustments: the COLA for year Y (effective December Y, first paid in January Y+1)
@@ -428,7 +413,7 @@ function calculateFamilyMaximum(pia: number, [bp1, bp2, bp3]: [number, number, n
     if (pia > bp2) max += 1.34 * (Math.min(pia, bp3) - bp2);
     if (pia > bp3) max += 1.75 * (pia - bp3);
     // SSA: round total down to next lower $0.10
-    return Math.floor(max * 10) / 10;
+    return roundToFloorTenCents(max);
 }
 
 // Check if disability date violates the 5-year rule
@@ -463,14 +448,29 @@ export function getEnglishCommonLawDate(date: Date): Date {
     return eclDate;
 }
 
+/**
+ * The date an age, given in months, is attained. If the month has no such day it's the last day of the month: 66 years
+ * and 10 months after April 30, 1959 is February 28, 2026 (a Date built from those parts would roll over to March 2).
+ */
+function getDateAttained(eclBirthDate: Date, ageInMonths: number): Date {
+    const year = eclBirthDate.getFullYear();
+    const month = eclBirthDate.getMonth() + ageInMonths;
+    const lastDayOfMonth = new Date(year, month + 1, 0).getDate();
+    return new Date(year, month, Math.min(eclBirthDate.getDate(), lastDayOfMonth));
+}
+
 function monthsDifference(date1: Date, date2: Date): number {
     const months1 = date1.getFullYear() * 12 + date1.getMonth();
     const months2 = date2.getFullYear() * 12 + date2.getMonth();
     return months1 - months2;
 }
 
+/**
+ * Rounds down to a multiple of ten cents. An exact multiple can come out a hair lower in floating point (3,250.80 as
+ * 3250.7999999999997): the tolerance keeps it, and is too small to round up an amount that really is lower.
+ */
 function roundToFloorTenCents(amount: number): number {
-    return Math.floor(amount * 10) / 10;
+    return Math.floor(amount * 10 + 1e-6) / 10;
 }
 
 function validateAsOf(asOf: Date): void {
